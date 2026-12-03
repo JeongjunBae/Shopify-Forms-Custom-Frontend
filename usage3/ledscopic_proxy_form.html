@@ -1,0 +1,668 @@
+<!-- LED Scopic Return / Exchange Request | Shopify Forms 1289717
+     Paste into Custom Liquid above the active Forms app block on /pages/return-exchange-request. -->
+<style>
+  #ledscopic-return-proxy {
+    --return-ink: #202124;
+    --return-muted: #5c5f62;
+    --return-border: #d5d8de;
+    --return-accent: #1878b9;
+    --return-error: #b42318;
+    --return-control-height: 50px;
+    color: var(--return-ink);
+    display: block;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 808px;
+    padding: 36px 24px 64px;
+  }
+
+  #ledscopic-return-proxy,
+  #ledscopic-return-proxy * {
+    box-sizing: border-box;
+  }
+
+  #ledscopic-return-proxy[hidden],
+  #ledscopic-return-proxy [hidden] {
+    display: none !important;
+  }
+
+  #ledscopic-return-proxy .return-heading {
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  #ledscopic-return-proxy h2 {
+    color: inherit;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+
+  #ledscopic-return-proxy .return-heading p {
+    color: var(--return-muted);
+    margin: 0;
+  }
+
+  #ledscopic-return-proxy .return-heading::after {
+    background: var(--return-accent);
+    content: "";
+    display: block;
+    height: 3px;
+    margin: 18px auto 0;
+    width: 52px;
+  }
+
+  #ledscopic-return-proxy .return-fields {
+    display: grid;
+    gap: 18px 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #ledscopic-return-proxy .return-wide {
+    grid-column: 1 / -1;
+  }
+
+  #ledscopic-return-proxy .return-label {
+    color: inherit;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 7px;
+  }
+
+  #ledscopic-return-proxy .return-required {
+    color: var(--return-error);
+    margin-left: 3px;
+  }
+
+  #ledscopic-return-proxy :is(input, select, textarea, .return-phone) {
+    background: #fff;
+    border: 1px solid var(--return-border);
+    border-radius: 3px;
+    color: inherit;
+    font: inherit;
+    margin: 0;
+    min-height: var(--return-control-height);
+    padding: 11px 13px;
+    width: 100%;
+  }
+
+  #ledscopic-return-proxy :is(input, select, textarea) {
+    display: block;
+  }
+
+  #ledscopic-return-proxy textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  #ledscopic-return-proxy .return-phone {
+    align-items: stretch;
+    display: flex;
+    gap: 8px;
+    height: var(--return-control-height);
+    padding: 0 13px;
+  }
+
+  #ledscopic-return-proxy .return-phone span {
+    align-self: center;
+    flex: none;
+  }
+
+  #ledscopic-return-proxy .return-phone input {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+  }
+
+  #ledscopic-return-proxy :focus-visible,
+  #ledscopic-return-proxy .return-phone:focus-within {
+    outline: 2px solid var(--return-accent);
+    outline-offset: 2px;
+  }
+
+  #ledscopic-return-proxy .return-phone input:focus {
+    outline: none;
+  }
+
+  #ledscopic-return-proxy .return-files {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  #ledscopic-return-proxy [data-filename] {
+    color: var(--return-muted);
+    overflow-wrap: anywhere;
+  }
+
+  #ledscopic-return-proxy button {
+    border: 1px solid var(--return-border);
+    border-radius: 3px;
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 9px 14px;
+  }
+
+  #ledscopic-return-proxy button[type="submit"] {
+    background: #172b78;
+    border-color: #172b78;
+    color: #fff;
+    font-weight: 600;
+    min-height: var(--return-control-height);
+    padding-inline: 24px;
+  }
+
+  #ledscopic-return-proxy button[type="submit"]:hover:not(:disabled) {
+    background: #263f96;
+    border-color: #263f96;
+  }
+
+  #ledscopic-return-proxy button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+
+  #ledscopic-return-proxy .return-disclaimer {
+    color: var(--return-muted);
+    font-size: 12px;
+    margin: 20px 0 14px;
+  }
+
+  #ledscopic-return-proxy .return-disclaimer p {
+    margin: 0;
+  }
+
+  #ledscopic-return-proxy button[type="submit"] {
+    margin-top: 14px;
+  }
+
+  #ledscopic-return-proxy .return-disclaimer:not([hidden]) + button[type="submit"] {
+    margin-top: 0;
+  }
+
+  #ledscopic-return-proxy .return-status {
+    margin: 16px 0 0;
+  }
+
+  #ledscopic-return-proxy .return-status[data-kind="error"] {
+    color: var(--return-error);
+  }
+
+  #ledscopic-return-proxy .return-status[data-kind="success"] {
+    background: #f2fbf4;
+    color: #205b2b;
+    padding: 14px;
+    text-align: center;
+  }
+
+  html[data-ledscopic-return-active] [data-forms-id="forms-root-1289717"] {
+    --inline-container-min-height: 0px !important;
+  }
+
+  html[data-ledscopic-return-active] [data-forms-id="forms-root-1289717"]
+    shopify-forms-embed:not([data-ledscopic-return-bound]) {
+    position: absolute !important;
+    visibility: hidden !important;
+  }
+
+  @media (max-width: 640px) {
+    #ledscopic-return-proxy {
+      padding: 28px 18px 48px;
+    }
+
+    #ledscopic-return-proxy .return-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #ledscopic-return-proxy button[type="submit"] {
+      width: 100%;
+    }
+  }
+</style>
+
+<ledscopic-return-proxy id="ledscopic-return-proxy" hidden>
+  <div class="return-heading">
+    <h2>Return / Exchange Request</h2>
+    <p>Use this form to request a return or exchange.</p>
+  </div>
+
+  <form hidden>
+    <div class="return-fields">
+      <div>
+        <label class="return-label" for="return-full-name">
+          Full Name<span class="return-required" aria-hidden="true">*</span>
+        </label>
+        <input id="return-full-name" data-field="first_name" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label class="return-label" for="return-email">
+          Email Address<span class="return-required" aria-hidden="true">*</span>
+        </label>
+        <input id="return-email" data-field="email" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label class="return-label" for="return-phone">
+          Phone Number<span class="return-required" aria-hidden="true">*</span>
+        </label>
+        <div class="return-phone">
+          <span aria-hidden="true">+1</span>
+          <input id="return-phone" data-field="phone_number" type="tel" autocomplete="tel-national" required>
+        </div>
+      </div>
+      <div>
+        <label class="return-label" for="return-request-type">
+          Request Type<span class="return-required" aria-hidden="true">*</span>
+        </label>
+        <select id="return-request-type" data-request-type required>
+          <option value="">Select a request type</option>
+          <option value="Return">Return</option>
+          <option value="Exchange">Exchange</option>
+        </select>
+      </div>
+      <div class="return-wide">
+        <label class="return-label" for="return-order-number">
+          Order Number<span class="return-required" aria-hidden="true">*</span>
+        </label>
+        <input id="return-order-number" data-field="custom#order_number" type="text" required>
+      </div>
+      <div class="return-wide">
+        <label class="return-label" for="return-reason">
+          Reason for Request<span class="return-required" aria-hidden="true">*</span>
+        </label>
+        <textarea id="return-reason" data-field="custom#reason_for_request" rows="5" required></textarea>
+      </div>
+      <div class="return-wide" role="group" aria-labelledby="return-file-label">
+        <p class="return-label" id="return-file-label">File Upload (optional)</p>
+        <div class="return-files">
+          <button type="button" data-add-file>Add file</button>
+          <span data-filename role="status"></span>
+          <button type="button" data-remove-file hidden>Remove file</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="return-disclaimer" data-disclaimer hidden></div>
+    <button type="submit">Submit Request</button>
+  </form>
+  <p class="return-status" data-status role="status" tabindex="-1">Loading form…</p>
+</ledscopic-return-proxy>
+
+<script>
+  (() => {
+    if (customElements.get('ledscopic-return-proxy')) return;
+
+    const mountSelector = '[data-forms-id="forms-root-1289717"]';
+    const activeAttribute = 'data-ledscopic-return-active';
+    const boundAttribute = 'data-ledscopic-return-bound';
+    const requestTypeId = 'custom#request_type';
+    const fileId = 'custom#file_upload';
+    const waitForFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const isRequired = (control) => control.required || control.getAttribute('aria-required') === 'true';
+
+    function nationalPhone(value) {
+      const digits = value.replace(/\D/g, '');
+      if (digits === '1') return '';
+      return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+    }
+
+    function setNativeValue(control, value) {
+      const prototype = control instanceof HTMLTextAreaElement
+        ? HTMLTextAreaElement.prototype
+        : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(prototype, 'value').set.call(control, value);
+      control.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      control.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    }
+
+    class LedscopicReturnProxy extends HTMLElement {
+      connectedCallback() {
+        this.form = this.querySelector('form');
+        if (!this.form) {
+          this.bindTimer = setTimeout(() => this.connectedCallback(), 0);
+          return;
+        }
+
+        this.heading = this.querySelector('.return-heading');
+        this.status = this.querySelector('[data-status]');
+        this.fields = [...this.form.querySelectorAll('[data-field]')];
+        this.phone = this.form.querySelector('[data-field="phone_number"]');
+        this.requestType = this.form.querySelector('[data-request-type]');
+        this.addFile = this.form.querySelector('[data-add-file]');
+        this.removeFile = this.form.querySelector('[data-remove-file]');
+        this.filename = this.form.querySelector('[data-filename]');
+        this.submitButton = this.form.querySelector('button[type="submit"]');
+        this.listeners = new AbortController();
+        const options = { signal: this.listeners.signal };
+        this.form.addEventListener('submit', (event) => this.submit(event), options);
+        this.addFile.addEventListener('click', () => this.pickAttachment(), options);
+        this.removeFile.addEventListener('click', () => this.clearAttachment(), options);
+
+        this.state = 'loading';
+        this.hidden = false;
+        this.heading.hidden = false;
+        this.form.hidden = true;
+        this.setBusy(false);
+        this.show('Loading form…');
+        document.documentElement.setAttribute(activeAttribute, '');
+        this.loadTimer = setTimeout(() => this.useOriginal(), 10000);
+        this.connectWidget();
+      }
+
+      connectWidget() {
+        const host = document.querySelector(mountSelector)?.querySelector('shopify-forms-embed');
+        if (!host?.shadowRoot) {
+          this.bindTimer = setTimeout(() => this.connectWidget(), 200);
+          return;
+        }
+
+        this.host = host;
+        this.root = host.shadowRoot;
+        this.widgetStyles = document.createElement('style');
+        // Hide the card and confirmation. Verification UI outside the card can still open.
+        this.widgetStyles.textContent = [
+          '[role="dialog"][data-sizing="form-wrapper"] {',
+          '  position: absolute !important;',
+          '  visibility: hidden !important;',
+          '  pointer-events: none !important;',
+          '}',
+          '[data-current-step="success"], [data-current-step="error"] { display: none !important; }',
+        ].join('\n');
+        this.root.append(this.widgetStyles);
+        host.setAttribute(boundAttribute, '');
+
+        this.root.addEventListener('change', (event) => {
+          if (event.target.id === fileId + '-field') this.updateAttachment(event.target);
+        }, { signal: this.listeners.signal });
+
+        this.observer = new MutationObserver(() => this.onWidgetChange());
+        this.observer.observe(this.root, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ['data-current-step', 'aria-invalid', 'aria-disabled', 'disabled'],
+        });
+        this.onWidgetChange();
+      }
+
+      readWidget() {
+        const form = this.root?.querySelector('[data-current-step="form"] form[data-testid="form"]');
+        if (!form) return null;
+
+        const fields = this.fields.map((field) => this.root.getElementById(field.dataset.field));
+        const requestToggle = form.querySelector('[role="combobox"][aria-labelledby~="custom#request_type-selector-label"]');
+        const requestValue = this.root.getElementById(requestTypeId + '-selector-value');
+        const country = form.querySelector('.phone-country-selector [role="combobox"]');
+        const file = this.root.getElementById(fileId + '-field');
+        const submit = form.querySelector('button[data-testid="btn-form-submit"]');
+        const disclaimer = form.nextElementSibling;
+        const knownControls = new Set([...fields, requestToggle, country, file]);
+        const controls = form.querySelectorAll('input:not([type="hidden"]), textarea, select, [role="combobox"], [role="checkbox"], [role="radio"]');
+
+        const fieldsMatch = this.fields.every((field, index) => {
+          const native = fields[index];
+          if (native?.form !== form || !isRequired(native)) return false;
+          if (field instanceof HTMLTextAreaElement) return native instanceof HTMLTextAreaElement;
+          return native instanceof HTMLInputElement &&
+            (native.type === field.type || (field.type === 'email' && native.type === 'text'));
+        });
+
+        if (
+          !fieldsMatch || !requestToggle || !isRequired(requestToggle) || !requestValue ||
+          !country?.getAttribute('aria-label')?.includes('United States +1') ||
+          file?.form !== form || file.type !== 'file' || isRequired(file) || file.multiple || !submit ||
+          [...controls].some((control) => !knownControls.has(control)) ||
+          disclaimer?.querySelector('input, textarea, select, button')
+        ) return null;
+
+        return { form, fields, requestToggle, requestValue, file, submit, disclaimer };
+      }
+
+      onWidgetChange() {
+        const step = this.root.querySelector('[data-current-step]')?.dataset.currentStep;
+        if (step === 'success' && this.state !== 'success') {
+          this.state = 'success';
+          clearTimeout(this.loadTimer);
+          clearTimeout(this.submitTimer);
+          this.form.hidden = true;
+          this.show('Thank you. Your request was received.', 'success');
+          this.status.focus();
+          return;
+        }
+
+        if (this.state === 'sending' && this.clickedSubmit) {
+          if (step === 'error') {
+            this.state = 'error';
+            clearTimeout(this.submitTimer);
+            this.setBusy(false);
+            this.submitButton.disabled = true;
+            this.show('Shopify could not complete the request. Please refresh and try again.', 'error');
+            this.status.focus();
+            return;
+          }
+
+          const widget = this.readWidget();
+          if (!widget || widget.submit.disabled || widget.submit.getAttribute('aria-disabled') === 'true') return;
+          const alerts = [...widget.form.querySelectorAll('[role="alert"]')]
+            .map((alert) => alert.textContent.trim())
+            .filter(Boolean);
+          if (alerts.length || widget.form.querySelector('[aria-invalid="true"]')) {
+            this.allowRetry([...new Set(alerts)].join(' ') || 'Please check your answers and try again.');
+          }
+          return;
+        }
+
+        if (this.state !== 'loading') return;
+        const widget = this.readWidget();
+        if (!widget) return;
+
+        this.fields.forEach((field, index) => {
+          const value = widget.fields[index].value;
+          field.value = field === this.phone ? nationalPhone(value) : value;
+        });
+        this.requestType.value = widget.requestValue.textContent.trim();
+        if (this.requestType.selectedIndex < 0) this.requestType.selectedIndex = 0;
+        this.updateAttachment(widget.file);
+
+        const disclosure = this.form.querySelector('[data-disclaimer]');
+        const copy = widget.disclaimer?.querySelector('p') || widget.disclaimer;
+        if (copy?.textContent.trim()) {
+          disclosure.replaceChildren(...[...copy.childNodes].map((node) => node.cloneNode(true)));
+          disclosure.hidden = false;
+        }
+
+        this.state = 'ready';
+        clearTimeout(this.loadTimer);
+        this.form.hidden = false;
+        this.show('');
+      }
+
+      pickAttachment() {
+        const widget = this.readWidget();
+        if (!widget) {
+          this.useOriginal();
+          return;
+        }
+        // Open the actual Shopify input while the visitor's click is still active.
+        widget.file.click();
+      }
+
+      clearAttachment() {
+        const widget = this.readWidget();
+        const clear = this.root?.getElementById(fileId + '-clear');
+        if (!widget || !clear) {
+          this.useOriginal();
+          return;
+        }
+        clear.click();
+        this.updateAttachment(widget.file);
+        this.addFile.focus();
+      }
+
+      updateAttachment(fileInput) {
+        const file = fileInput.files?.[0] ?? null;
+        this.selectedFile = file;
+        this.filename.textContent = file?.name || '';
+        this.addFile.textContent = file ? 'Replace file' : 'Add file';
+        this.removeFile.hidden = !file;
+      }
+
+      async selectRequestType(widget, value) {
+        if (widget.requestValue.textContent.trim() === value) return true;
+
+        if (widget.requestToggle.getAttribute('aria-expanded') !== 'true') widget.requestToggle.click();
+        const deadline = Date.now() + 1500;
+        while (this.isConnected && this.state === 'sending' && Date.now() < deadline) {
+          const list = this.root.getElementById(widget.requestToggle.getAttribute('aria-controls') || '');
+          const option = [...(list?.querySelectorAll('[role="option"]') || [])]
+            .find((item) => item.textContent.trim() === value);
+          if (option) {
+            option.click();
+            return true;
+          }
+          await waitForFrame();
+        }
+        return false;
+      }
+
+      async submit(event) {
+        event.preventDefault();
+        if (this.state !== 'ready' || !this.form.reportValidity()) return;
+
+        const widget = this.readWidget();
+        if (!widget) {
+          this.useOriginal();
+          return;
+        }
+        if ((widget.file.files?.[0] ?? null) !== this.selectedFile) {
+          this.updateAttachment(widget.file);
+          this.show('Please select your file again before submitting.', 'error');
+          this.addFile.focus();
+          return;
+        }
+        const phone = nationalPhone(this.phone.value);
+        if (phone.length !== 10) {
+          this.show('Enter a valid phone number.', 'error');
+          this.phone.focus();
+          return;
+        }
+
+        const requestType = this.requestType.value;
+        const attachment = this.selectedFile;
+        const values = this.fields.map((field) => field === this.phone ? phone : field.value);
+        this.state = 'sending';
+        this.clickedSubmit = false;
+        this.setBusy(true);
+        this.show('Submitting…');
+
+        widget.fields.forEach((control, index) => {
+          // Shopify's phone input requires the country code inside its value.
+          const value = this.fields[index] === this.phone ? '+1 ' + values[index] : values[index];
+          setNativeValue(control, value);
+        });
+        if (!(await this.selectRequestType(widget, requestType))) {
+          if (this.isConnected && this.state === 'sending') this.useOriginal();
+          return;
+        }
+        await waitForFrame();
+        await waitForFrame();
+        if (this.state !== 'sending' || !this.isConnected) return;
+
+        const current = this.readWidget();
+        if (!current || current.requestValue.textContent.trim() !== requestType) {
+          this.useOriginal();
+          return;
+        }
+        if ((current.file.files?.[0] ?? null) !== attachment) {
+          this.updateAttachment(current.file);
+          this.allowRetry('Please select your file again before submitting.');
+          this.addFile.focus();
+          return;
+        }
+
+        const mismatch = current.fields.findIndex((control, index) =>
+          (this.fields[index] === this.phone ? nationalPhone(control.value) : control.value) !== values[index]
+        );
+        if (mismatch !== -1) {
+          const field = this.fields[mismatch];
+          const label = field.labels?.[0]?.textContent.replace(/\*\s*$/, '').trim() || 'this field';
+          this.allowRetry('Shopify could not read ' + label + '. Please check it and try again.');
+          field.focus();
+          return;
+        }
+        if (current.submit.disabled || current.submit.getAttribute('aria-disabled') === 'true') {
+          this.allowRetry('Shopify is still preparing the form. Please try again in a moment.');
+          return;
+        }
+
+        this.clickedSubmit = true;
+        this.submitTimer = setTimeout(() => {
+          if (this.state === 'sending') this.show('Waiting for Shopify to confirm your request…');
+        }, 30000);
+        current.submit.click();
+      }
+
+      show(message, kind = '') {
+        this.status.textContent = message;
+        this.status.dataset.kind = kind;
+        this.status.hidden = !message;
+      }
+
+      setBusy(busy) {
+        this.fields.forEach((field) => { field.readOnly = busy; });
+        [this.requestType, this.addFile, this.removeFile, this.submitButton].forEach((control) => {
+          control.disabled = busy;
+        });
+        this.form.setAttribute('aria-busy', String(busy));
+      }
+
+      allowRetry(message) {
+        this.state = 'ready';
+        this.clickedSubmit = false;
+        clearTimeout(this.submitTimer);
+        this.setBusy(false);
+        this.show(message, 'error');
+      }
+
+      useOriginal() {
+        this.state = 'fallback';
+        this.stopWatching();
+        this.heading.hidden = true;
+        this.form.hidden = true;
+        this.show(document.querySelector(mountSelector)
+          ? 'Please continue with the Shopify form below.'
+          : 'The request form could not load. Please refresh the page.', 'error');
+      }
+
+      stopWatching() {
+        clearTimeout(this.bindTimer);
+        clearTimeout(this.loadTimer);
+        clearTimeout(this.submitTimer);
+        this.listeners?.abort();
+        this.observer?.disconnect();
+        this.widgetStyles?.remove();
+        this.host?.removeAttribute(boundAttribute);
+        document.documentElement.removeAttribute(activeAttribute);
+      }
+
+      disconnectedCallback() {
+        this.state = 'disconnected';
+        this.stopWatching();
+      }
+    }
+
+    customElements.define('ledscopic-return-proxy', LedscopicReturnProxy);
+  })();
+</script>

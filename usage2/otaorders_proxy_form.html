@@ -1,0 +1,1320 @@
+<!-- OTA Orders Authorized Dealer Application | Shopify Forms 1159249
+     Paste into Custom Liquid above the active Forms app block on /pages/contact. -->
+
+<ota-dealer-application
+  id="tw-dealer-application-otaorders"
+  class="tw-dealer-application"
+  role="region"
+  hidden
+  aria-labelledby="tw-dealer-application-title-otaorders"
+>
+  <style>
+    #tw-dealer-application-otaorders {
+      --tw-da-accent: #ed1c24;
+      --tw-da-ink: #171717;
+      --tw-da-muted: #5f6368;
+      --tw-da-line: #1f1f1f;
+      --tw-da-soft-line: #d7d7d7;
+      --tw-da-label: #f1f1f1;
+      --tw-da-panel: #fafafa;
+      --tw-da-focus: #1a73e8;
+      color: var(--tw-da-ink);
+      display: block;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 42px 24px 72px;
+    }
+
+    #tw-dealer-application-otaorders,
+    #tw-dealer-application-otaorders * {
+      box-sizing: border-box;
+    }
+
+    #tw-dealer-application-otaorders[hidden],
+    #tw-dealer-application-otaorders [hidden] {
+      display: none !important;
+    }
+
+    html[data-ota-dealer-proxy-active] [data-forms-id="forms-root-1159249"] {
+      --inline-container-min-height: 0px !important;
+    }
+
+    html[data-ota-dealer-proxy-active] [data-forms-id="forms-root-1159249"]
+      shopify-forms-embed:not([data-ota-dealer-proxy-bound]) {
+      position: absolute !important;
+      visibility: hidden !important;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__header {
+      margin-bottom: 38px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__brand {
+      display: block;
+      line-height: 0;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__brand-image {
+      display: block;
+      height: auto;
+      max-width: 190px;
+      width: clamp(140px, 21vw, 190px);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__address {
+      border-top: 3px solid var(--tw-da-accent);
+      color: #333;
+      font-size: 12px;
+      letter-spacing: 0.015em;
+      margin-top: 13px;
+      padding-top: 7px;
+      text-transform: uppercase;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__intro {
+      margin-bottom: 34px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__title {
+      color: var(--tw-da-accent);
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 9px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__intro-copy {
+      color: #252525;
+      font-size: 17px;
+      margin: 0;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__form {
+      width: 100%;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__status {
+      border: 1px solid var(--tw-da-soft-line);
+      font-size: 15px;
+      margin: 0 0 26px;
+      padding: 14px 16px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__status--success {
+      background: #f2fbf4;
+      border-color: #81b88a;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__status--error {
+      background: #fff7f7;
+      border-color: #d88b8b;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__status p {
+      margin: 0;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__status ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__section {
+      margin: 0 0 34px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__section-title {
+      color: var(--tw-da-accent);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 9px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__field-table {
+      border: 1px solid var(--tw-da-line);
+      width: 100%;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__field-row {
+      display: grid;
+      grid-template-columns: minmax(210px, 29%) 1fr;
+      min-height: 52px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__field-row + .tw-dealer-application__field-row {
+      border-top: 1px solid var(--tw-da-line);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__label {
+      align-items: center;
+      background: var(--tw-da-label);
+      border-right: 1px solid var(--tw-da-line);
+      display: flex;
+      font-size: 16px;
+      padding: 11px 14px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__input,
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-other {
+      appearance: none;
+      background: #fff;
+      border: 0;
+      border-radius: 0;
+      color: var(--tw-da-ink);
+      display: block;
+      font: inherit;
+      height: 100%;
+      min-height: 50px;
+      outline: 0;
+      padding: 10px 14px;
+      width: 100%;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__input:focus,
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-other:focus {
+      box-shadow: inset 0 0 0 2px var(--tw-da-focus);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__input::placeholder,
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-other::placeholder {
+      color: #8b8b8b;
+      opacity: 1;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-panel {
+      border: 1px solid var(--tw-da-line);
+      margin: 0;
+      padding: 22px 12px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-grid {
+      display: grid;
+      gap: 20px 30px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__choice {
+      align-items: center;
+      cursor: pointer;
+      display: flex;
+      gap: 11px;
+      min-height: 32px;
+      position: relative;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__checkbox {
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      position: absolute;
+      width: 1px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__checkbox-box {
+      background: #fff;
+      border: 2px solid var(--tw-da-line);
+      flex: 0 0 22px;
+      height: 22px;
+      position: relative;
+      width: 22px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__checkbox:focus-visible + .tw-dealer-application__checkbox-box {
+      outline: 3px solid rgba(26, 115, 232, 0.32);
+      outline-offset: 2px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__checkbox:checked + .tw-dealer-application__checkbox-box {
+      background: var(--tw-da-accent);
+      border-color: var(--tw-da-accent);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__checkbox:checked + .tw-dealer-application__checkbox-box::after {
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      content: "";
+      height: 11px;
+      left: 6px;
+      position: absolute;
+      top: 2px;
+      transform: rotate(45deg);
+      width: 6px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-label {
+      font-size: 16px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__choice--other {
+      align-items: center;
+      display: grid;
+      gap: 11px;
+      grid-template-columns: auto minmax(80px, 1fr);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__choice-other {
+      border-bottom: 1px solid var(--tw-da-line);
+      font-size: 16px;
+      min-height: 30px;
+      padding: 2px 0;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__verification-note,
+    #tw-dealer-application-otaorders .tw-dealer-application__agreement-copy {
+      background: var(--tw-da-label);
+      border: 1px solid var(--tw-da-line);
+      font-size: 16px;
+      font-style: italic;
+      margin: 0;
+      padding: 11px 14px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__verification-note {
+      border-bottom: 0;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__verification-panel {
+      border: 1px solid var(--tw-da-line);
+      padding: 22px 12px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__verification-grid {
+      display: grid;
+      gap: 20px 30px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__verification-grid .tw-dealer-application__choice:last-child {
+      grid-column: 1;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__agreement {
+      border: 1px solid var(--tw-da-line);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__agreement-copy {
+      border: 0;
+      border-bottom: 1px solid var(--tw-da-line);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__signature-fields {
+      padding: 18px 14px 21px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__signature-row {
+      align-items: center;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 116px 1fr;
+      min-height: 53px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__signature-row + .tw-dealer-application__signature-row {
+      margin-top: 2px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__signature-label {
+      font-size: 16px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__signature-input {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--tw-da-line);
+      border-radius: 0;
+      color: var(--tw-da-ink);
+      font: inherit;
+      min-height: 39px;
+      outline: 0;
+      padding: 7px 0;
+      width: 100%;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__signature-input:focus {
+      border-bottom: 2px solid var(--tw-da-focus);
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__actions {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__submit {
+      background: var(--tw-da-accent);
+      border: 1px solid var(--tw-da-accent);
+      border-radius: 0;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      min-height: 50px;
+      padding: 12px 24px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__submit:hover {
+      background: #c9151c;
+      border-color: #c9151c;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__disclosure {
+      color: var(--tw-da-muted);
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__disclosure p {
+      margin: 0 0 6px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__submit:focus-visible {
+      outline: 3px solid rgba(26, 115, 232, 0.32);
+      outline-offset: 3px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__required-note {
+      color: var(--tw-da-muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__required {
+      color: var(--tw-da-accent);
+      margin-left: 3px;
+    }
+
+    #tw-dealer-application-otaorders .tw-dealer-application__sr-only {
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      height: 1px;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
+    }
+
+    @media (max-width: 700px) {
+      #tw-dealer-application-otaorders {
+        padding: 30px 16px 54px;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__header {
+        margin-bottom: 30px;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__intro-copy {
+        font-size: 16px;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__field-row {
+        display: block;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__label {
+        border-bottom: 1px solid var(--tw-da-line);
+        border-right: 0;
+        min-height: 43px;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__input {
+        min-height: 52px;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__choice-grid,
+      #tw-dealer-application-otaorders .tw-dealer-application__verification-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__verification-grid .tw-dealer-application__choice:last-child {
+        grid-column: auto;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__choice--other {
+        grid-template-columns: auto minmax(70px, 1fr);
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__signature-row {
+        display: block;
+        padding-top: 11px;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__signature-label {
+        display: block;
+        margin-bottom: 3px;
+      }
+    }
+
+    @media print {
+      #tw-dealer-application-otaorders {
+        max-width: none;
+        padding: 0;
+      }
+
+      #tw-dealer-application-otaorders .tw-dealer-application__submit,
+      #tw-dealer-application-otaorders .tw-dealer-application__required-note {
+        display: none;
+      }
+    }
+  </style>
+
+  <div class="tw-dealer-application__header">
+    <div class="tw-dealer-application__brand" aria-label="Osaki">
+      <img
+        class="tw-dealer-application__brand-image"
+        src="https://cdn.shopify.com/s/files/1/0821/9426/8217/files/Osaki_logo_bk_with_red_dot.png?v=1794604510"
+        alt="Osaki"
+      >
+    </div>
+    <div class="tw-dealer-application__address">OTA WORLD LLC, 1001 W. CROSBY RD., CARROLLTON, TX 75006</div>
+  </div>
+
+  <div class="tw-dealer-application__intro">
+    <h1 id="tw-dealer-application-title-otaorders" class="tw-dealer-application__title">
+      Authorized Dealer Application
+    </h1>
+    <p class="tw-dealer-application__intro-copy">
+      Thank you for your interest in becoming an authorized dealer for OTA World LLC. Please complete the form below.
+    </p>
+  </div>
+
+  <p class="tw-dealer-application__status" data-proxy-status role="status" tabindex="-1">
+    Loading application…
+  </p>
+  <form id="tw-dealer-application-form" class="tw-dealer-application__form" hidden novalidate>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Business Information</h2>
+      <div class="tw-dealer-application__field-table">
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-legal-business-name-otaorders"
+            >Legal Business Name<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-legal-business-name-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="company_name"
+            autocomplete="organization"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-dba-otaorders">DBA (If Applicable)</label>
+          <input
+            id="tw-dba-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#dba_if_applicable"
+            autocomplete="organization"
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-website-address-otaorders"
+            >Website Address<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-website-address-otaorders"
+            class="tw-dealer-application__input"
+            type="url"
+            data-shopify-field="custom#website_address"
+            autocomplete="url"
+            placeholder="https://"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-year-established-otaorders"
+            >Year Business Established<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-year-established-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#year_business_established_1"
+            data-shopify-type="number"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-business-phone-otaorders"
+            >Business Phone<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-business-phone-otaorders"
+            class="tw-dealer-application__input"
+            type="tel"
+            data-shopify-field="custom#business_phone"
+            autocomplete="tel"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-business-email-otaorders"
+            >Business Email<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-business-email-otaorders"
+            class="tw-dealer-application__input"
+            type="email"
+            data-shopify-field="custom#business_email"
+            autocomplete="email"
+            required
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Billing Address</h2>
+      <div class="tw-dealer-application__field-table">
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-street-address-otaorders"
+            >Street Address<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-street-address-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#street_address"
+            autocomplete="street-address"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-city-otaorders"
+            >City<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-city-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#city"
+            autocomplete="address-level2"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-state-otaorders"
+            >State<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-state-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#state"
+            autocomplete="address-level1"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-zip-code-otaorders"
+            >Zip Code<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-zip-code-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#zip_code"
+            autocomplete="postal-code"
+            inputmode="numeric"
+            required
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Tax Information</h2>
+      <div class="tw-dealer-application__field-table">
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-federal-ein-otaorders">Federal EIN / Tax ID</label>
+          <input
+            id="tw-federal-ein-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#federal_ein_tax_id"
+            autocomplete="off"
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-sales-tax-permit-otaorders"
+            >Sales Tax Permit Number</label
+          >
+          <input
+            id="tw-sales-tax-permit-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#sales_tax_permit_number"
+            autocomplete="off"
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-resale-certificate-otaorders"
+            >State of Resale Certificate</label
+          >
+          <input
+            id="tw-resale-certificate-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#state_of_resale_certificate"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Business Type (Check All That Apply) *</h2>
+      <fieldset class="tw-dealer-application__choice-panel"
+        data-choice-group="custom#business_type_check_all_that_apply_1"
+        data-choice-message="Select at least one business type.">
+        <legend class="tw-dealer-application__sr-only">Business Type (select at least one)</legend>
+        <div class="tw-dealer-application__choice-grid">
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Online Retailer"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Online Retailer</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Physical Retail Store"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Physical Retail Store</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Furniture Store"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Furniture Store</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Appliance Store"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Appliance Store</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Wellness / Medical Store"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Wellness / Medical Store</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Electronics Retailer"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Electronics Retailer</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox"
+              type="checkbox"
+              value="Big Box Retailer"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Big Box Retailer</span>
+          </label>
+          <div class="tw-dealer-application__choice--other">
+            <label class="tw-dealer-application__choice">
+              <input class="tw-dealer-application__checkbox" type="checkbox" value="Other">
+              <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+              <span class="tw-dealer-application__choice-label">Other:</span>
+            </label>
+            <input
+              class="tw-dealer-application__choice-other"
+              type="text"
+              data-shopify-field="custom#other_business_type_details"
+              aria-label="Other business type"
+            >
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Primary Contact</h2>
+      <div class="tw-dealer-application__field-table">
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-primary-contact-name-otaorders"
+            >Contact Name<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-primary-contact-name-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="first_name"
+            autocomplete="name"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-primary-contact-title-otaorders"
+            >Title/Position<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-primary-contact-title-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#titleposition"
+            autocomplete="organization-title"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-primary-contact-email-otaorders"
+            >Email<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-primary-contact-email-otaorders"
+            class="tw-dealer-application__input"
+            type="email"
+            data-shopify-field="email"
+            autocomplete="email"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-primary-contact-phone-otaorders"
+            >Direct Phone<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-primary-contact-phone-otaorders"
+            class="tw-dealer-application__input"
+            type="tel"
+            data-shopify-field="custom#direct_phone"
+            autocomplete="tel"
+            required
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Accounting Contact</h2>
+      <div class="tw-dealer-application__field-table">
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-accounting-contact-name-otaorders"
+            >Contact Name<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-accounting-contact-name-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#accounting_contact_name"
+            autocomplete="name"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-accounting-contact-title-otaorders"
+            >Title/Position<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-accounting-contact-title-otaorders"
+            class="tw-dealer-application__input"
+            type="text"
+            data-shopify-field="custom#accounting_contact_title_position"
+            autocomplete="organization-title"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-accounting-contact-email-otaorders"
+            >Email<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-accounting-contact-email-otaorders"
+            class="tw-dealer-application__input"
+            type="email"
+            data-shopify-field="custom#accounting_contact_email"
+            autocomplete="email"
+            required
+          >
+        </div>
+        <div class="tw-dealer-application__field-row">
+          <label class="tw-dealer-application__label" for="tw-accounting-contact-phone-otaorders"
+            >Direct Phone<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+          >
+          <input
+            id="tw-accounting-contact-phone-otaorders"
+            class="tw-dealer-application__input"
+            type="tel"
+            data-shopify-field="custom#accounting_contact_direct_phone"
+            autocomplete="tel"
+            required
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Dealer Verification *</h2>
+      <p class="tw-dealer-application__verification-note">
+        To verify dealer status, please provide at least one of the following with this application:
+      </p>
+      <fieldset class="tw-dealer-application__verification-panel"
+        data-choice-group="custom#dealer_verification"
+        data-choice-message="Select at least one dealer verification item.">
+        <legend class="tw-dealer-application__sr-only">Dealer Verification (select at least one)</legend>
+        <div class="tw-dealer-application__verification-grid">
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox tw-dealer-application__verification-checkbox"
+              type="checkbox"
+              value="Business Website"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Business Website</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox tw-dealer-application__verification-checkbox"
+              type="checkbox"
+              value="Photo of Store Front"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Photo of Store Front</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox tw-dealer-application__verification-checkbox"
+              type="checkbox"
+              value="Business License"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Business License</span>
+          </label>
+          <label class="tw-dealer-application__choice">
+            <input
+              class="tw-dealer-application__checkbox tw-dealer-application__verification-checkbox"
+              type="checkbox"
+              value="Public Business Listing"
+            >
+            <span class="tw-dealer-application__checkbox-box" aria-hidden="true"></span>
+            <span class="tw-dealer-application__choice-label">Public Business Listing</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="tw-dealer-application__section">
+      <h2 class="tw-dealer-application__section-title">Agreement</h2>
+      <div class="tw-dealer-application__agreement">
+        <p class="tw-dealer-application__agreement-copy">
+          By signing below, the applicant certifies that all information provided is accurate and authorizes OTA World
+          LLC to verify the information for the purpose of establishing a wholesale dealer account.
+        </p>
+        <div class="tw-dealer-application__signature-fields">
+          <div class="tw-dealer-application__signature-row">
+            <label class="tw-dealer-application__signature-label" for="tw-signer-name-otaorders"
+              >Name:<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+            >
+            <input
+              id="tw-signer-name-otaorders"
+              class="tw-dealer-application__signature-input"
+              type="text"
+              data-shopify-field="custom#agreement_name"
+              autocomplete="name"
+              required
+            >
+          </div>
+          <div class="tw-dealer-application__signature-row">
+            <label class="tw-dealer-application__signature-label" for="tw-signer-title-otaorders"
+              >Title:<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+            >
+            <input
+              id="tw-signer-title-otaorders"
+              class="tw-dealer-application__signature-input"
+              type="text"
+              data-shopify-field="custom#agreement_title"
+              autocomplete="organization-title"
+              required
+            >
+          </div>
+          <div class="tw-dealer-application__signature-row">
+            <label class="tw-dealer-application__signature-label" for="tw-signer-signature-otaorders"
+              >Signature:<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+            >
+            <input
+              id="tw-signer-signature-otaorders"
+              class="tw-dealer-application__signature-input"
+              type="text"
+              data-shopify-field="custom#signature"
+              required
+            >
+          </div>
+          <div class="tw-dealer-application__signature-row">
+            <label class="tw-dealer-application__signature-label" for="tw-signer-date-otaorders"
+              >Date:<span class="tw-dealer-application__required" aria-hidden="true">*</span></label
+            >
+            <input
+              id="tw-signer-date-otaorders"
+              class="tw-dealer-application__signature-input"
+              type="date"
+              data-shopify-date
+              min="1000-01-01"
+              max="9999-12-31"
+              autocomplete="off"
+              required
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-dealer-application__disclosure" data-proxy-disclosure hidden></div>
+    <div class="tw-dealer-application__actions">
+      <p class="tw-dealer-application__required-note">
+        <span class="tw-dealer-application__required" aria-hidden="true">*</span> Required fields
+      </p>
+      <button class="tw-dealer-application__submit" type="submit">Submit Dealer Application</button>
+    </div>
+  </form>
+</ota-dealer-application>
+
+<script>
+  (() => {
+    if (customElements.get('ota-dealer-application')) return;
+
+    const mountSelector = '[data-forms-id="forms-root-1159249"]';
+    const activeAttribute = 'data-ota-dealer-proxy-active';
+    const boundAttribute = 'data-ota-dealer-proxy-bound';
+    const dateParts = ['month', 'day', 'year'];
+    const waitForFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const normalizeCopy = (text) => text.replace(/\s+/g, ' ').trim();
+
+    function setNativeValue(input, value) {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+      setter.call(input, value);
+      input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    }
+
+    class OtaDealerApplication extends HTMLElement {
+      connectedCallback() {
+        this.form = this.querySelector('form');
+        if (!this.form) {
+          this.bindTimer = setTimeout(() => this.connectedCallback(), 0);
+          return;
+        }
+
+        this.status = this.querySelector('[data-proxy-status]');
+        this.fields = [...this.form.querySelectorAll('[data-shopify-field]')];
+        this.groups = [...this.form.querySelectorAll('[data-choice-group]')].map((fieldset) => ({
+          fieldset,
+          inputs: [...fieldset.querySelectorAll('input[type="checkbox"]')],
+        }));
+        this.choices = this.groups.flatMap((group) => group.inputs);
+        this.date = this.form.querySelector('[data-shopify-date]');
+        this.submitButton = this.form.querySelector('button[type="submit"]');
+        this.listeners = new AbortController();
+        const options = { signal: this.listeners.signal };
+
+        this.form.addEventListener('submit', (event) => this.submit(event), options);
+        this.form.addEventListener('change', (event) => {
+          const group = this.groups.find(({ fieldset }) => fieldset.contains(event.target));
+          if (group?.inputs.some((input) => input.checked)) group.inputs[0].setCustomValidity('');
+        }, options);
+
+        this.state = 'loading';
+        this.form.hidden = true;
+        this.setBusy(false);
+        this.show('Loading application…');
+        this.hidden = false;
+        document.documentElement.setAttribute(activeAttribute, '');
+        this.loadTimer = setTimeout(() => this.useOriginal(), 10000);
+        this.connectWidget();
+      }
+
+      connectWidget() {
+        const host = document.querySelector(mountSelector)?.querySelector('shopify-forms-embed');
+        if (!host?.shadowRoot) {
+          this.bindTimer = setTimeout(() => this.connectWidget(), 200);
+          return;
+        }
+
+        this.host = host;
+        this.root = host.shadowRoot;
+        this.widgetStyles = document.createElement('style');
+        // Keep Shopify's verification UI available outside the hidden form card.
+        this.widgetStyles.textContent = [
+          '[role="dialog"][data-sizing="form-wrapper"] {',
+          '  position: absolute !important;',
+          '  visibility: hidden !important;',
+          '  pointer-events: none !important;',
+          '}',
+          '[data-current-step="success"], [data-current-step="error"] { display: none !important; }',
+        ].join('\n');
+        this.root.append(this.widgetStyles);
+        host.setAttribute(boundAttribute, '');
+
+        this.observer = new MutationObserver(() => this.onWidgetChange());
+        this.observer.observe(this.root, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ['data-current-step', 'aria-invalid', 'aria-disabled', 'disabled'],
+        });
+        this.onWidgetChange();
+      }
+
+      readWidget() {
+        const form = this.root?.querySelector('[data-current-step="form"] form[data-testid="form"]');
+        if (!form) return null;
+
+        const fields = this.fields.map((field) => this.root.getElementById(field.dataset.shopifyField));
+        if (fields.some((input, index) => {
+          const field = this.fields[index];
+          return !(input instanceof HTMLInputElement) || input.form !== form ||
+            input.type !== (field.dataset.shopifyType || 'text') ||
+            (input.required || input.getAttribute('aria-required') === 'true') !== field.required;
+        })) return null;
+
+        const choices = [];
+        for (const group of this.groups) {
+          const name = group.fieldset.dataset.choiceGroup;
+          const fieldset = form.querySelector('fieldset[name="' + name + '"]');
+          if (!fieldset?.getAttribute('aria-describedby')?.endsWith('-required')) return null;
+
+          const nativeChoices = [...fieldset.querySelectorAll('input[type="checkbox"]')];
+          if (nativeChoices.length !== group.inputs.length) return null;
+          for (const input of group.inputs) {
+            const native = nativeChoices.find((choice) => choice.value === input.value && choice.name === name);
+            if (!native || native.disabled) return null;
+            choices.push(native);
+          }
+        }
+
+        const dateGroups = form.querySelectorAll('[data-testid="date-birthday"]');
+        if (dateGroups.length !== 1) return null;
+        const date = dateParts.map((part) => dateGroups[0].querySelector('input[id$="-' + part + '"]'));
+        if (date.some((input) => !input || input.type !== 'text' || input.getAttribute('aria-required') !== 'true')) {
+          return null;
+        }
+
+        const submit = form.querySelector('button[data-testid="btn-form-submit"]');
+        const disclaimer = form.nextElementSibling;
+        const known = new Set([...fields, ...choices, ...date]);
+        const all = form.querySelectorAll('input:not([type="hidden"]), textarea, select, [role="checkbox"], [role="combobox"], [role="radio"]');
+        if (!submit || [...all].some((input) => !known.has(input)) ||
+            disclaimer?.querySelector('input, textarea, select, button')) return null;
+
+        return { form, fields, choices, date, submit, disclaimer };
+      }
+
+      onWidgetChange() {
+        const step = this.root.querySelector('[data-current-step]')?.dataset.currentStep;
+        if (step === 'success' && this.state !== 'success') {
+          this.state = 'success';
+          clearTimeout(this.loadTimer);
+          clearTimeout(this.submitTimer);
+          this.form.hidden = true;
+          this.show('Thank you. Your dealer application has been submitted successfully.', 'success', true);
+          return;
+        }
+
+        if (this.state === 'sending' && this.clickedSubmit) {
+          if (step === 'error') {
+            this.state = 'error';
+            clearTimeout(this.submitTimer);
+            this.setBusy(false);
+            this.submitButton.disabled = true;
+            this.show('Shopify could not complete the application. Please refresh and try again.', 'error', true);
+            return;
+          }
+
+          const widget = this.readWidget();
+          if (!widget || widget.submit.disabled || widget.submit.getAttribute('aria-disabled') === 'true') return;
+          const errors = [...widget.form.querySelectorAll('[role="alert"]')]
+            .map((alert) => alert.textContent.trim()).filter(Boolean);
+          const invalid = widget.form.querySelector('[aria-invalid="true"]');
+          if (errors.length || invalid) {
+            this.allowRetry([...new Set(errors)].join(' ') || 'Please check the required fields and agreement date.');
+          }
+          return;
+        }
+
+        if (this.state !== 'loading') return;
+        const widget = this.readWidget();
+        if (!widget) return;
+
+        this.fields.forEach((field, index) => { field.value = widget.fields[index].value; });
+        this.choices.forEach((choice, index) => { choice.checked = widget.choices[index].checked; });
+        const [month, day, year] = widget.date.map((input) => input.value.trim());
+        this.date.value = month && day && year ? [year, month.padStart(2, '0'), day.padStart(2, '0')].join('-') : '';
+
+        const disclosure = this.form.querySelector('[data-proxy-disclosure]');
+        const agreement = normalizeCopy(this.form.querySelector('.tw-dealer-application__agreement-copy').textContent);
+        const disclosureNodes = [...(widget.disclaimer?.childNodes || [])].filter((node) => {
+          const text = normalizeCopy(node.textContent);
+          return text && text !== agreement;
+        });
+        disclosure.replaceChildren(...disclosureNodes.map((node) => node.cloneNode(true)));
+        disclosure.hidden = !disclosureNodes.length;
+
+        this.state = 'ready';
+        clearTimeout(this.loadTimer);
+        this.form.hidden = false;
+        this.show('');
+      }
+
+      async submit(event) {
+        event.preventDefault();
+        if (this.state !== 'ready') return;
+        for (const group of this.groups) {
+          const hasSelection = group.inputs.some((input) => input.checked);
+          group.inputs[0].setCustomValidity(hasSelection ? '' : group.fieldset.dataset.choiceMessage);
+        }
+        if (!this.form.reportValidity()) return;
+
+        const widget = this.readWidget();
+        if (!widget) {
+          this.useOriginal();
+          return;
+        }
+
+        const values = this.fields.map((field) => field.value);
+        const checked = this.choices.map((choice) => choice.checked);
+        const [year, month, day] = this.date.value.split('-');
+        const date = [month, day, year];
+        this.state = 'sending';
+        this.clickedSubmit = false;
+        this.setBusy(true);
+        this.show('Submitting application…');
+
+        widget.fields.forEach((input, index) => setNativeValue(input, values[index]));
+        widget.choices.forEach((choice, index) => {
+          if (choice.checked !== checked[index]) choice.click();
+        });
+        // Shopify handles the date as three controlled inputs. Let each change render before the next.
+        for (const [index, input] of widget.date.entries()) {
+          setNativeValue(input, date[index]);
+          await waitForFrame();
+          if (!this.isConnected || this.state !== 'sending') return;
+        }
+        await waitForFrame();
+        if (!this.isConnected || this.state !== 'sending') return;
+
+        const current = this.readWidget();
+        if (!current) {
+          this.useOriginal();
+          return;
+        }
+
+        const fieldMismatch = current.fields.findIndex((input, index) => input.value !== values[index]);
+        if (fieldMismatch !== -1) {
+          const field = this.fields[fieldMismatch];
+          const label = field.labels?.[0]?.textContent.replace(/\*\s*$/, '').trim() ||
+            field.getAttribute('aria-label') || 'this field';
+          this.allowRetry('Shopify could not read ' + label + '. Please check it and try again.', field);
+          return;
+        }
+        if (current.choices.some((choice, index) => choice.checked !== checked[index])) {
+          this.allowRetry('Please review your business type and dealer verification selections.');
+          return;
+        }
+        if (current.date.some((input, index) => Number(input.value) !== Number(date[index]))) {
+          this.allowRetry('Please check the agreement date and try again.', this.date);
+          return;
+        }
+        if (current.submit.disabled || current.submit.getAttribute('aria-disabled') === 'true') {
+          this.allowRetry('Shopify is still preparing the form. Please try again in a moment.');
+          return;
+        }
+
+        this.clickedSubmit = true;
+        this.submitTimer = setTimeout(() => {
+          if (this.state === 'sending') this.show('Waiting for Shopify to confirm your application…');
+        }, 30000);
+        current.submit.click();
+      }
+
+      show(message, kind = '', focus = false) {
+        this.status.textContent = message;
+        this.status.classList.toggle('tw-dealer-application__status--error', kind === 'error');
+        this.status.classList.toggle('tw-dealer-application__status--success', kind === 'success');
+        this.status.hidden = !message;
+        if (focus) this.status.focus();
+      }
+
+      setBusy(busy) {
+        [...this.fields, this.date].forEach((input) => { input.readOnly = busy; });
+        this.choices.forEach((choice) => { choice.disabled = busy; });
+        this.submitButton.disabled = busy;
+        this.form.setAttribute('aria-busy', String(busy));
+      }
+
+      allowRetry(message, field) {
+        this.state = 'ready';
+        this.clickedSubmit = false;
+        clearTimeout(this.submitTimer);
+        this.setBusy(false);
+        this.show(message, 'error', !field);
+        field?.focus();
+      }
+
+      useOriginal() {
+        this.state = 'fallback';
+        this.stopWatching();
+        this.form.hidden = true;
+        this.show(document.querySelector(mountSelector)
+          ? 'Please continue with the Shopify form on this page.'
+          : 'The dealer application could not load. Please refresh the page.', 'error');
+      }
+
+      stopWatching() {
+        clearTimeout(this.bindTimer);
+        clearTimeout(this.loadTimer);
+        clearTimeout(this.submitTimer);
+        this.listeners?.abort();
+        this.observer?.disconnect();
+        this.widgetStyles?.remove();
+        this.host?.removeAttribute(boundAttribute);
+        document.documentElement.removeAttribute(activeAttribute);
+      }
+
+      disconnectedCallback() {
+        this.state = 'disconnected';
+        this.stopWatching();
+      }
+    }
+
+    customElements.define('ota-dealer-application', OtaDealerApplication);
+  })();
+</script>

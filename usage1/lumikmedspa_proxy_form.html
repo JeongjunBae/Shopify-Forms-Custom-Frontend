@@ -1,0 +1,1842 @@
+<!-- Lumi K Med Spa booking | Shopify Forms 1289749
+     Paste into Custom Liquid above the active Forms app block on /pages/booking. -->
+<style>
+  #lumi-booking-app {
+    --lumi-ink: #302528;
+    --lumi-muted: #665958;
+    --lumi-plum: #603c48;
+    --lumi-accent: #805360;
+    --lumi-paper: #fffcf9;
+    --lumi-rose: #f3e8e6;
+    --lumi-line: #e3d7d4;
+    --lumi-serif: Georgia, "Times New Roman", serif;
+    color: var(--lumi-ink);
+    display: block;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.55;
+    margin: clamp(24px, 4.5vw, 65px) auto;
+    max-width: 1248px;
+    padding-inline: clamp(15px, 3.2vw, 38px);
+  }
+
+  #lumi-booking-app,
+  #lumi-booking-app * {
+    box-sizing: border-box;
+  }
+
+  #lumi-booking-app[hidden],
+  #lumi-booking-app [hidden] {
+    display: none !important;
+  }
+
+  #lumi-booking-app .lumi-shell {
+    background: var(--lumi-paper);
+    border: 1px solid var(--lumi-line);
+    border-radius: 20px;
+    box-shadow: 0 18px 58px rgb(68 43 45 / 8%);
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.36fr);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  #lumi-booking-app .lumi-editorial {
+    background: var(--lumi-rose);
+    border-inline-end: 1px solid var(--lumi-line);
+    min-width: 0;
+  }
+
+  #lumi-booking-app .lumi-editorial-inner {
+    position: sticky;
+    top: var(--header-height, 18px);
+  }
+
+  #lumi-booking-app .lumi-editorial-copy {
+    padding: clamp(28px, 4vw, 50px) clamp(26px, 4vw, 50px) 29px;
+  }
+
+  #lumi-booking-app .lumi-brand {
+    color: var(--lumi-plum);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin: 0 0 24px;
+    text-transform: uppercase;
+  }
+
+  #lumi-booking-app .lumi-title,
+  #lumi-booking-app .lumi-step-title {
+    color: var(--lumi-ink);
+    font-family: var(--lumi-serif);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    text-transform: none;
+  }
+
+  #lumi-booking-app .lumi-title {
+    font-size: clamp(44px, 5.5vw, 80px);
+    line-height: 0.97;
+    margin: 0 0 20px;
+  }
+
+  #lumi-booking-app .lumi-title em {
+    color: var(--lumi-plum);
+    display: block;
+    font-weight: inherit;
+  }
+
+  #lumi-booking-app .lumi-editorial-copy > p:last-child {
+    color: var(--lumi-muted);
+    margin: 0;
+    max-width: 35ch;
+  }
+
+  #lumi-booking-app .lumi-photo {
+    aspect-ratio: 1.66;
+    background: #c6b4a1;
+    display: block;
+    margin: 0;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  #lumi-booking-app .lumi-photo img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: 53% 51%;
+    width: 100%;
+  }
+
+  #lumi-booking-app .lumi-content {
+    min-width: 0;
+    padding: clamp(23px, 4vw, 50px);
+  }
+
+  #lumi-booking-app .lumi-progress {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0 0 29px;
+    padding: 0;
+  }
+
+  #lumi-booking-app .lumi-progress li {
+    border-top: 2px solid var(--lumi-line);
+    color: var(--lumi-muted);
+    font-size: 12px;
+    line-height: 1.35;
+    padding: 8px 0 0;
+  }
+
+  #lumi-booking-app .lumi-progress li[data-complete] {
+    border-color: #b38b95;
+  }
+
+  #lumi-booking-app .lumi-progress li[aria-current="step"] {
+    border-color: var(--lumi-plum);
+    color: var(--lumi-plum);
+    font-weight: 700;
+  }
+
+  #lumi-booking-app .lumi-step-title {
+    font-size: clamp(31px, 3.4vw, 46px);
+    line-height: 1.06;
+    margin: 0 0 8px;
+    scroll-margin-top: 110px;
+  }
+
+  #lumi-booking-app .lumi-description {
+    color: var(--lumi-muted);
+    margin: 0 0 23px;
+  }
+
+  #lumi-booking-app fieldset {
+    border: 0;
+    margin: 0 0 22px;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  #lumi-booking-app legend,
+  #lumi-booking-app .lumi-label {
+    color: var(--lumi-ink);
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+
+  #lumi-booking-app .lumi-optional {
+    color: var(--lumi-muted);
+    font-size: 12px;
+    font-weight: 400;
+    margin-inline-start: 6px;
+  }
+
+  #lumi-booking-app .lumi-options,
+  #lumi-booking-app .lumi-entry-grid,
+  #lumi-booking-app .lumi-time-controls {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #lumi-booking-app .lumi-option {
+    align-items: center;
+    background: #fffefa;
+    border: 1px solid var(--lumi-line);
+    border-radius: 10px;
+    color: var(--lumi-ink);
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    font-weight: 550;
+    gap: 10px;
+    margin: 0;
+    min-height: 51px;
+    min-width: 0;
+    padding: 9px 11px;
+  }
+
+  #lumi-booking-app .lumi-location {
+    min-height: 60px;
+    padding: 12px 14px;
+  }
+
+  #lumi-booking-app .lumi-option:hover {
+    border-color: #b99ba2;
+  }
+
+  #lumi-booking-app .lumi-option:has(input:checked) {
+    background: #f7ebed;
+    border-color: var(--lumi-accent);
+  }
+
+  #lumi-booking-app .lumi-option:has(input:focus-visible) {
+    outline: 2px solid var(--lumi-accent);
+    outline-offset: 2px;
+  }
+
+  #lumi-booking-app .lumi-option input {
+    accent-color: var(--lumi-plum);
+    flex: 0 0 auto;
+    height: 16px;
+    margin: 0;
+    width: 16px;
+  }
+
+  #lumi-booking-app .lumi-option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #lumi-booking-app .lumi-entry-grid {
+    gap: 15px 14px;
+  }
+
+  #lumi-booking-app .lumi-entry-grid > *,
+  #lumi-booking-app .lumi-visit-time > *,
+  #lumi-booking-app .lumi-time-controls > * {
+    min-width: 0;
+  }
+
+  #lumi-booking-app .lumi-wide {
+    grid-column: 1 / -1;
+  }
+
+  #lumi-booking-app .lumi-time {
+    margin: 0;
+  }
+
+  #lumi-booking-app .lumi-visit-time {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  }
+
+  #lumi-booking-app .lumi-date-trigger {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  #lumi-booking-app .lumi-calendar-icon {
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    flex: 0 0 16px;
+    height: 15px;
+    position: relative;
+  }
+
+  #lumi-booking-app .lumi-calendar-icon::before {
+    border-top: 1.5px solid currentColor;
+    content: "";
+    inset: 4px 0 auto;
+    position: absolute;
+  }
+
+  #lumi-booking-app .lumi-date-trigger[aria-invalid="true"] {
+    border-color: #a34557;
+  }
+
+  #lumi-booking-app .lumi-field-error {
+    color: #843548;
+    font-size: 13px;
+    margin: 6px 0 0;
+  }
+
+  #lumi-booking-app .lumi-date-dialog {
+    background: var(--lumi-paper);
+    border: 1px solid var(--lumi-line);
+    border-radius: 16px;
+    box-shadow: 0 18px 55px rgb(48 37 40 / 18%);
+    color: var(--lumi-ink);
+    inset: 0;
+    margin: auto;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    max-width: calc(100% - 24px);
+    overflow: auto;
+    padding: 21px;
+    position: fixed;
+    width: 390px;
+  }
+
+  #lumi-booking-app .lumi-date-dialog::backdrop {
+    background: rgb(48 37 40 / 30%);
+  }
+
+  #lumi-booking-app .lumi-calendar-header,
+  #lumi-booking-app .lumi-calendar-navigation {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  #lumi-booking-app .lumi-calendar-header h3 {
+    color: var(--lumi-ink);
+    font: 400 29px/1.1 var(--lumi-serif);
+    margin: 0;
+  }
+
+  #lumi-booking-app .lumi-calendar-window {
+    color: var(--lumi-muted);
+    font-size: 13px;
+    margin: 4px 0 17px;
+  }
+
+  #lumi-booking-app .lumi-calendar-navigation {
+    border-bottom: 1px solid var(--lumi-line);
+    font-size: 14px;
+    margin-bottom: 7px;
+    padding-bottom: 9px;
+  }
+
+  #lumi-booking-app .lumi-calendar-button,
+  #lumi-booking-app .lumi-calendar-day {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+  }
+
+  #lumi-booking-app .lumi-calendar-button {
+    border-color: var(--lumi-line);
+    flex: 0 0 38px;
+    font-size: 20px;
+    height: 38px;
+    line-height: 1;
+  }
+
+  #lumi-booking-app .lumi-calendar-table {
+    background: transparent;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 2px;
+    box-shadow: none;
+    margin: 0;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  #lumi-booking-app .lumi-calendar-table :is(th, td) {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  #lumi-booking-app .lumi-calendar-table th {
+    color: var(--lumi-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 2;
+  }
+
+  #lumi-booking-app .lumi-calendar-day {
+    display: block;
+    font-size: 14px;
+    min-height: 40px;
+    width: 100%;
+  }
+
+  #lumi-booking-app .lumi-calendar-day[aria-current="date"] {
+    border-color: var(--lumi-line);
+    font-weight: 700;
+  }
+
+  #lumi-booking-app :is(.lumi-calendar-button, .lumi-calendar-day):hover:not(:disabled) {
+    background: var(--lumi-rose);
+  }
+
+  #lumi-booking-app .lumi-calendar-table [aria-selected="true"] .lumi-calendar-day {
+    background: var(--lumi-plum);
+    border-color: var(--lumi-plum);
+    color: #fff;
+  }
+
+  #lumi-booking-app .lumi-calendar-day:disabled {
+    color: var(--lumi-muted);
+    opacity: 0.48;
+  }
+
+  #lumi-booking-app .lumi-treatment-group {
+    border-top: 1px solid var(--lumi-line);
+    margin: 0 0 23px;
+    padding: 17px 0 0;
+  }
+
+  #lumi-booking-app .lumi-treatment-group h3 {
+    color: var(--lumi-ink);
+    font: 400 29px/1.1 var(--lumi-serif);
+    letter-spacing: -0.025em;
+    margin: 0 0 5px;
+  }
+
+  #lumi-booking-app .lumi-group-note {
+    color: var(--lumi-muted);
+    font-size: 14px;
+    margin: 0 0 13px;
+  }
+
+  #lumi-booking-app .lumi-treatment-cards {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #lumi-booking-app .lumi-treatment-card {
+    background: #fffefa;
+    border: 1px solid var(--lumi-line);
+    border-radius: 11px;
+    color: var(--lumi-ink);
+    cursor: pointer;
+    display: block;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #lumi-booking-app .lumi-treatment-card:has(input:checked) {
+    background: #f8eff0;
+    border-color: var(--lumi-plum);
+    box-shadow: inset 0 0 0 1px var(--lumi-plum);
+  }
+
+  #lumi-booking-app .lumi-treatment-card:hover {
+    border-color: var(--lumi-accent);
+  }
+
+  #lumi-booking-app .lumi-treatment-card:has(input:focus-visible) {
+    outline: 2px solid var(--lumi-accent);
+    outline-offset: 2px;
+  }
+
+  #lumi-booking-app .lumi-treatment-card input {
+    accent-color: var(--lumi-plum);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgb(255 254 250 / 90%);
+    height: 18px;
+    inset: 12px 12px auto auto;
+    margin: 0;
+    position: absolute;
+    width: 18px;
+  }
+
+  #lumi-booking-app .lumi-treatment-media {
+    align-items: center;
+    aspect-ratio: 4 / 3;
+    background: #f5ede8;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  #lumi-booking-app .lumi-treatment-media img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  #lumi-booking-app .lumi-treatment-copy {
+    display: grid;
+    gap: 4px;
+    padding: 13px 14px 15px;
+  }
+
+  #lumi-booking-app .lumi-treatment-name {
+    font: 400 23px/1.12 var(--lumi-serif);
+    letter-spacing: -0.02em;
+  }
+
+  #lumi-booking-app .lumi-treatment-description {
+    color: var(--lumi-muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  #lumi-booking-app .lumi-more-treatments {
+    border-block: 1px solid var(--lumi-line);
+    margin: 0 0 22px;
+  }
+
+  #lumi-booking-app .lumi-more-treatments summary {
+    color: var(--lumi-plum);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 2px;
+  }
+
+  #lumi-booking-app .lumi-more-treatments[open] .lumi-treatment-cards {
+    padding-bottom: 13px;
+  }
+
+  #lumi-booking-app :is(.lumi-input, .lumi-phone) {
+    background: #fffefa;
+    border: 1px solid var(--lumi-line);
+    border-radius: 8px;
+    color: var(--lumi-ink);
+    font: inherit;
+    font-size: 16px;
+    margin: 0;
+    min-height: 49px;
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  #lumi-booking-app textarea.lumi-input {
+    display: block;
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  #lumi-booking-app .lumi-phone {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    padding-block: 0;
+  }
+
+  #lumi-booking-app .lumi-phone .lumi-input {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    flex: 1;
+    min-height: 47px;
+    min-width: 0;
+    padding: 0;
+  }
+
+  #lumi-booking-app :focus-visible,
+  #lumi-booking-app .lumi-phone:focus-within {
+    outline: 2px solid var(--lumi-accent);
+    outline-offset: 2px;
+  }
+
+  #lumi-booking-app .lumi-phone .lumi-input:focus {
+    outline: 0;
+  }
+
+  #lumi-booking-app .lumi-step-title:focus {
+    outline: 0;
+  }
+
+  #lumi-booking-app .lumi-link {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--lumi-plum);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 6px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #lumi-booking-app .lumi-review {
+    border-top: 1px solid var(--lumi-line);
+    margin: 0;
+    padding: 0;
+  }
+
+  #lumi-booking-app .lumi-review > div {
+    align-items: start;
+    border-bottom: 1px solid var(--lumi-line);
+    display: grid;
+    gap: 5px 12px;
+    grid-template-columns: minmax(78px, 0.62fr) minmax(0, 1.75fr) auto;
+    padding: 12px 0;
+  }
+
+  #lumi-booking-app .lumi-review dt {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  #lumi-booking-app .lumi-review dd {
+    color: var(--lumi-muted);
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  #lumi-booking-app .lumi-review .lumi-link {
+    padding: 0 4px;
+  }
+
+  #lumi-booking-app .lumi-review dd.lumi-review-edit {
+    justify-self: end;
+  }
+
+  #lumi-booking-app .lumi-disclosure {
+    color: var(--lumi-muted);
+    font-size: 12px;
+    margin: 15px 0 0;
+  }
+
+  #lumi-booking-app .lumi-disclosure p {
+    margin: 0 0 5px;
+  }
+
+  #lumi-booking-app .lumi-actions {
+    align-items: center;
+    border-top: 1px solid var(--lumi-line);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin: 24px 0 0;
+    padding-top: 17px;
+  }
+
+  #lumi-booking-app .lumi-button {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--lumi-line);
+    border-radius: 8px;
+    color: var(--lumi-plum);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+    min-height: 48px;
+    padding: 9px 18px;
+  }
+
+  #lumi-booking-app .lumi-button--primary {
+    align-items: center;
+    background: var(--lumi-plum);
+    border-color: var(--lumi-plum);
+    color: white;
+    display: inline-flex;
+    gap: 16px;
+    justify-content: center;
+    min-width: 132px;
+  }
+
+  #lumi-booking-app .lumi-button--primary:hover:not(:disabled) {
+    background: #4b2c37;
+  }
+
+  #lumi-booking-app button:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  #lumi-booking-app .lumi-status {
+    color: var(--lumi-muted);
+    margin: 18px 0 0;
+  }
+
+  #lumi-booking-app .lumi-status[data-kind="error"],
+  #lumi-booking-app .lumi-status[data-kind="success"] {
+    background: #f9edeb;
+    border: 1px solid #e6c8c9;
+    border-radius: 8px;
+    color: #65313c;
+    margin: 18px 0 0;
+    padding: 12px 14px;
+  }
+
+  #lumi-booking-app .lumi-status[data-kind="success"] {
+    background: #eef3ec;
+    border-color: #d6e3d1;
+    color: #284635;
+    font-size: 17px;
+  }
+
+  #lumi-booking-app .lumi-sr-only {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  html[data-lumi-booking-active] [data-forms-id="forms-root-1289749"] {
+    --inline-container-min-height: 0px !important;
+  }
+
+  html[data-lumi-booking-active] :is(
+    [data-forms-id="forms-root-1289749"],
+    #shopify-block-AdnFwZnhnVlkxL1lqd__forms_inline_BY7CLj
+  ) shopify-forms-embed:not([data-lumi-booking-bound]) {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    visibility: hidden !important;
+  }
+
+  @media (max-width: 800px) {
+    #lumi-booking-app .lumi-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #lumi-booking-app .lumi-editorial {
+      border-bottom: 1px solid var(--lumi-line);
+      border-inline-end: 0;
+    }
+
+    #lumi-booking-app .lumi-editorial-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(112px, 32%);
+      position: static;
+    }
+
+    #lumi-booking-app .lumi-editorial-copy {
+      padding: 23px 19px;
+    }
+
+    #lumi-booking-app .lumi-brand {
+      margin-bottom: 13px;
+      letter-spacing: 0.14em;
+    }
+
+    #lumi-booking-app .lumi-title {
+      font-size: clamp(38px, 7.4vw, 58px);
+      margin-bottom: 11px;
+    }
+
+    #lumi-booking-app .lumi-editorial-copy > p:last-child {
+      font-size: 13px;
+    }
+
+    #lumi-booking-app .lumi-photo {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+
+    #lumi-booking-app .lumi-photo img {
+      inset: 0;
+      position: absolute;
+    }
+  }
+
+  @media (max-width: 520px) {
+    #lumi-booking-app .lumi-content {
+      padding: 19px 17px 22px;
+    }
+
+    #lumi-booking-app .lumi-progress {
+      gap: 7px;
+      margin-bottom: 21px;
+    }
+
+    #lumi-booking-app .lumi-entry-grid,
+    #lumi-booking-app .lumi-visit-time {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #lumi-booking-app .lumi-treatment-cards {
+      gap: 9px;
+    }
+
+    #lumi-booking-app .lumi-treatment-media {
+      aspect-ratio: 1.24;
+    }
+
+    #lumi-booking-app .lumi-treatment-copy {
+      padding: 11px 10px 13px;
+    }
+
+    #lumi-booking-app .lumi-treatment-name {
+      font-size: 20px;
+    }
+
+    #lumi-booking-app .lumi-button--primary {
+      flex: 1;
+    }
+
+    #lumi-booking-app .lumi-review > div {
+      grid-template-columns: minmax(62px, 0.7fr) minmax(0, 1.5fr) auto;
+    }
+  }
+</style>
+
+<lumi-booking-proxy id="lumi-booking-app" role="region" aria-labelledby="lumi-booking-title" hidden>
+  <div class="lumi-shell">
+    <header class="lumi-editorial">
+      <div class="lumi-editorial-inner">
+        <div class="lumi-editorial-copy">
+          <p class="lumi-brand">Lumi K Med Spa</p>
+          <h1 class="lumi-title" id="lumi-booking-title">Plan your <em>visit.</em></h1>
+          <p>Tell us what you’re looking for. Our team will follow up to confirm your appointment.</p>
+        </div>
+        <figure class="lumi-photo">
+          <img src="https://cdn.shopify.com/s/files/1/0765/6354/6285/files/otaworld_Editorial_luxury_med_spa_interior_in_Arlington_Texas_3_Large_cd4635b0-359d-4fba-888d-6feaa99d502b.jpg?v=1784830306&amp;width=940"
+            width="940" height="526" alt="" decoding="async">
+        </figure>
+      </div>
+    </header>
+
+    <div class="lumi-content">
+      <form id="lumi-booking-form" hidden novalidate>
+        <ol class="lumi-progress" aria-label="Appointment request progress">
+          <li aria-current="step">Visit</li>
+          <li>Treatment</li>
+          <li>Details</li>
+          <li>Review</li>
+        </ol>
+
+        <section data-step aria-labelledby="lumi-visit-title">
+          <h2 class="lumi-step-title" id="lumi-visit-title" tabindex="-1">Where and when?</h2>
+          <p class="lumi-description">Choose a preferred studio and the time that suits you.</p>
+
+          <fieldset data-shopify-group="custom#choose_a_location">
+            <legend>Location <span class="lumi-optional">Optional</span></legend>
+            <div class="lumi-options">
+              <label class="lumi-option lumi-location">
+                <input type="radio" name="lumi-location" value="Lumi K Med Spa — Arlington">
+                <span>Arlington</span>
+              </label>
+              <label class="lumi-option lumi-location">
+                <input type="radio" name="lumi-location" value="Lumi K Med Spa — Carrollton">
+                <span>Carrollton</span>
+              </label>
+            </div>
+            <button type="button" class="lumi-link" data-clear-location hidden>Clear location</button>
+          </fieldset>
+
+          <div class="lumi-entry-grid lumi-visit-time">
+            <div>
+              <label class="lumi-label" id="lumi-date-label" for="lumi-date-trigger">Preferred date</label>
+              <button type="button" class="lumi-input lumi-date-trigger" id="lumi-date-trigger" data-date-trigger
+                aria-haspopup="dialog" aria-controls="lumi-date-dialog"
+                aria-labelledby="lumi-date-label lumi-date-value" aria-describedby="lumi-date-error">
+                <span class="lumi-calendar-icon" aria-hidden="true"></span>
+                <span id="lumi-date-value" data-date-label>Choose a date</span>
+              </button>
+              <input class="lumi-input" id="lumi-appointment-date" data-shopify-date type="date"
+                aria-describedby="lumi-date-error" hidden required>
+              <p class="lumi-field-error" id="lumi-date-error" data-date-error role="alert" hidden></p>
+              <dialog class="lumi-date-dialog" id="lumi-date-dialog" data-date-dialog
+                aria-labelledby="lumi-calendar-title" aria-describedby="lumi-calendar-window">
+                <div class="lumi-calendar-header">
+                  <h3 id="lumi-calendar-title">Preferred date</h3>
+                  <button type="button" class="lumi-calendar-button" data-date-close aria-label="Close calendar">×</button>
+                </div>
+                <p class="lumi-calendar-window" id="lumi-calendar-window" data-date-window></p>
+                <div class="lumi-calendar-navigation">
+                  <button type="button" class="lumi-calendar-button" data-month-offset="-1" aria-label="Previous month">‹</button>
+                  <strong id="lumi-calendar-month" data-calendar-month aria-live="polite"></strong>
+                  <button type="button" class="lumi-calendar-button" data-month-offset="1" aria-label="Next month">›</button>
+                </div>
+                <table class="lumi-calendar-table" role="grid" aria-labelledby="lumi-calendar-month">
+                  <thead>
+                    <tr>
+                      <th scope="col" abbr="Sunday">Su</th><th scope="col" abbr="Monday">Mo</th>
+                      <th scope="col" abbr="Tuesday">Tu</th><th scope="col" abbr="Wednesday">We</th>
+                      <th scope="col" abbr="Thursday">Th</th><th scope="col" abbr="Friday">Fr</th>
+                      <th scope="col" abbr="Saturday">Sa</th>
+                    </tr>
+                  </thead>
+                  <tbody data-calendar-days></tbody>
+                </table>
+              </dialog>
+            </div>
+            <fieldset class="lumi-time">
+              <legend>Preferred time</legend>
+              <div class="lumi-time-controls">
+                <label class="lumi-sr-only" for="lumi-appointment-hour">Hour</label>
+                <select class="lumi-input" id="lumi-appointment-hour" data-shopify-select="custom#preferred_time" required>
+                  <option value="">Hour</option>
+                </select>
+                <label class="lumi-sr-only" for="lumi-appointment-minute">Minutes</label>
+                <select class="lumi-input" id="lumi-appointment-minute"
+                  data-shopify-select="custom#preferred_appointment_minutes" required>
+                  <option value="">Minutes</option>
+                </select>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section data-step aria-labelledby="lumi-treatment-title" hidden>
+          <h2 class="lumi-step-title" id="lumi-treatment-title" tabindex="-1">Your treatment</h2>
+          <p class="lumi-description">Choose one treatment and any enhancements you’d like to discuss.</p>
+
+          <fieldset data-shopify-group="custom#select_your_facial">
+            <legend class="lumi-sr-only">Choose one treatment</legend>
+            <section class="lumi-treatment-group" aria-labelledby="lumi-featured-treatments">
+              <h3 id="lumi-featured-treatments">Featured treatments</h3>
+              <p class="lumi-group-note">Skin boosters with a focus on hydration and texture.</p>
+              <div class="lumi-treatment-cards">
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Rejuran" required
+                    aria-labelledby="lumi-treatment-rejuran" aria-describedby="lumi-treatment-rejuran-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/Rejuran.jpg?v=1786661822&amp;width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-rejuran">Rejuran</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-rejuran-description">A skin booster focused on texture and hydration.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Re2O Booster" required
+                    aria-labelledby="lumi-treatment-re2o-booster" aria-describedby="lumi-treatment-re2o-booster-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/Re2O.jpg?v=1793378805&amp;width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-re2o-booster">Re2O Booster</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-re2o-booster-description">A hydrating skin booster for dry or dull-looking skin.</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+            <section class="lumi-treatment-group" aria-labelledby="lumi-kbeauty-treatments">
+              <h3 id="lumi-kbeauty-treatments">K-beauty spotlight</h3>
+              <p class="lumi-group-note">Explore an exosome treatment and a Korean peel.</p>
+              <div class="lumi-treatment-cards">
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Link Exosome" required
+                    aria-labelledby="lumi-treatment-link-exosome" aria-describedby="lumi-treatment-link-exosome-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/LinkExosome.jpg?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-link-exosome">Link Exosome</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-link-exosome-description">An exosome-based treatment for a skin rejuvenation visit.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Lahla Peel" required
+                    aria-labelledby="lumi-treatment-lahla-peel" aria-describedby="lumi-treatment-lahla-peel-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/Lhalapeel.png?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-lahla-peel">Lahla Peel</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-lahla-peel-description">A Korean peel focused on exfoliation and uneven texture.</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+            <details class="lumi-more-treatments">
+              <summary>More treatments (6)</summary>
+              <div class="lumi-treatment-cards">
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Radiesse" required
+                    aria-labelledby="lumi-treatment-radiesse" aria-describedby="lumi-treatment-radiesse-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/Radiesse_4fe32bea-4174-4f98-8abc-9ebf845b07bd.jpg?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-radiesse">Radiesse</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-radiesse-description">A collagen-stimulating injectable for a facial volume consultation.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="NMN Booster" required
+                    aria-labelledby="lumi-treatment-nmn-booster" aria-describedby="lumi-treatment-nmn-booster-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/NMNBooster.jpg?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-nmn-booster">NMN Booster</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-nmn-booster-description">An NMN-based booster to discuss as part of your skincare visit.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Juvelook" required
+                    aria-labelledby="lumi-treatment-juvelook" aria-describedby="lumi-treatment-juvelook-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/Juvelook.jpg?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-juvelook">Juvelook</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-juvelook-description">A skin booster for a consultation about texture and fine lines.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="HA Filler" required
+                    aria-labelledby="lumi-treatment-ha-filler" aria-describedby="lumi-treatment-ha-filler-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/HAFiller.jpg?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-ha-filler">HA Filler</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-ha-filler-description">A hyaluronic acid filler for facial volume and contour.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Botox" required
+                    aria-labelledby="lumi-treatment-botox" aria-describedby="lumi-treatment-botox-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/xeominbotox.png?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-botox">Botox</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-botox-description">An injectable option for discussing expression lines.</span>
+                  </span>
+                </label>
+                <label class="lumi-treatment-card">
+                  <input type="radio" name="lumi-facial" value="Acne Exit" required
+                    aria-labelledby="lumi-treatment-acne-exit" aria-describedby="lumi-treatment-acne-exit-description">
+                  <span class="lumi-treatment-media">
+                    <img src="https://lumikmedspa.com/cdn/shop/files/AcneExitFacialCleanserSet.png?width=520" alt="" width="520" height="320" loading="lazy" decoding="async">
+                  </span>
+                  <span class="lumi-treatment-copy">
+                    <strong class="lumi-treatment-name" id="lumi-treatment-acne-exit">Acne Exit</strong>
+                    <span class="lumi-treatment-description" id="lumi-treatment-acne-exit-description">A facial focused on blemishes and uneven skin texture.</span>
+                  </span>
+                </label>
+              </div>
+            </details>
+          </fieldset>
+
+          <fieldset data-shopify-group="custom#enhance_your_experience">
+            <legend>Enhancements <span class="lumi-optional">Optional</span></legend>
+            <div class="lumi-options">
+              <label class="lumi-option"><input type="checkbox" value="Re2O Booster"><span>Re2O Booster</span></label>
+              <label class="lumi-option"><input type="checkbox" value="NMN Booster"><span>NMN Booster</span></label>
+              <label class="lumi-option"><input type="checkbox" value="Link Exosome"><span>Link Exosome</span></label>
+              <label class="lumi-option"><input type="checkbox" value="Lahla Peel"><span>Lahla Peel</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section data-step aria-labelledby="lumi-details-title" hidden>
+          <h2 class="lumi-step-title" id="lumi-details-title" tabindex="-1">Your details</h2>
+          <p class="lumi-description">We’ll use these details to follow up about your request.</p>
+          <div class="lumi-entry-grid">
+            <div>
+              <label class="lumi-label" for="lumi-first-name">First name</label>
+              <input class="lumi-input" id="lumi-first-name" data-shopify-field="first_name" type="text" autocomplete="given-name" required>
+            </div>
+            <div>
+              <label class="lumi-label" for="lumi-last-name">Last name</label>
+              <input class="lumi-input" id="lumi-last-name" data-shopify-field="last_name" type="text" autocomplete="family-name" required>
+            </div>
+            <div>
+              <label class="lumi-label" for="lumi-email">Email address</label>
+              <input class="lumi-input" id="lumi-email" data-shopify-field="email" type="email" autocomplete="email" required>
+            </div>
+            <div>
+              <label class="lumi-label" for="lumi-phone">Phone number</label>
+              <div class="lumi-phone">
+                <span aria-hidden="true">+1</span>
+                <input class="lumi-input" id="lumi-phone" data-shopify-field="phone_number" type="tel"
+                  autocomplete="tel-national" aria-describedby="lumi-phone-prefix" required>
+                <span class="lumi-sr-only" id="lumi-phone-prefix">Country code plus one</span>
+              </div>
+            </div>
+            <div class="lumi-wide">
+              <label class="lumi-label" for="lumi-notes">Anything else we should know? <span class="lumi-optional">Optional</span></label>
+              <textarea class="lumi-input" id="lumi-notes" data-shopify-field="custom#anything_else_we_should_know"
+                rows="3" placeholder="Questions or preferences"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section data-step aria-labelledby="lumi-review-title" hidden>
+          <h2 class="lumi-step-title" id="lumi-review-title" tabindex="-1">Review your request</h2>
+          <p class="lumi-description">Check your selections before sending them to our team.</p>
+          <dl class="lumi-review">
+            <div>
+              <dt>Visit</dt>
+              <dd data-summary="visit"></dd>
+              <dd class="lumi-review-edit"><button type="button" class="lumi-link" data-edit-step="0" aria-label="Edit visit">Edit</button></dd>
+            </div>
+            <div>
+              <dt>Treatment</dt>
+              <dd data-summary="treatment"></dd>
+              <dd class="lumi-review-edit"><button type="button" class="lumi-link" data-edit-step="1" aria-label="Edit treatment">Edit</button></dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd data-summary="contact"></dd>
+              <dd class="lumi-review-edit"><button type="button" class="lumi-link" data-edit-step="2" aria-label="Edit contact details">Edit</button></dd>
+            </div>
+            <div data-notes-review hidden>
+              <dt>Notes</dt>
+              <dd data-summary="notes"></dd>
+            </div>
+          </dl>
+          <div class="lumi-disclosure" data-disclosure hidden></div>
+        </section>
+
+        <div class="lumi-actions">
+          <button type="button" class="lumi-button" data-back hidden>Back</button>
+          <button type="button" class="lumi-button lumi-button--primary" data-next>Continue <span aria-hidden="true">→</span></button>
+          <button type="submit" class="lumi-button lumi-button--primary" hidden>Request appointment <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p class="lumi-status" data-status role="status" tabindex="-1">Loading booking form…</p>
+    </div>
+  </div>
+</lumi-booking-proxy>
+
+<script>
+  (() => {
+    if (customElements.get('lumi-booking-proxy')) return;
+
+    const mountSelector = '[data-forms-id="forms-root-1289749"]';
+    const activeAttribute = 'data-lumi-booking-active';
+    const boundAttribute = 'data-lumi-booking-bound';
+    const dateParts = ['month', 'day', 'year'];
+    const waitForFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const clean = (text) => text.replace(/\s+/g, ' ').trim();
+    const readyButton = (button) => !button.disabled && button.getAttribute('aria-disabled') !== 'true';
+
+    // This window applies to the proxy. Both studios use Central time.
+    const bookingDaysAhead = 28;
+    const studioDate = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+    });
+    const shortDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+    const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' });
+    const monthCaption = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const utcDate = (value) => new Date(value + 'T00:00:00Z');
+    const dateKey = (date) => date.toISOString().slice(0, 10);
+    const monthStart = (date) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1));
+    const addDays = (date, days) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + days));
+
+    function bookingWindow(now = new Date()) {
+      const parts = Object.fromEntries(studioDate.formatToParts(now).map(({ type, value }) => [type, value]));
+      const first = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+      return { first, last: addDays(first, bookingDaysAhead) };
+    }
+
+    function moveMonth(date, offset) {
+      const start = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1));
+      const days = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();
+      return addDays(start, Math.min(date.getUTCDate(), days) - 1);
+    }
+
+    class BookingCalendar {
+      constructor(form, input, signal) {
+        this.input = input;
+        this.trigger = form.querySelector('[data-date-trigger]');
+        this.dialog = form.querySelector('[data-date-dialog]');
+        this.label = this.trigger.querySelector('[data-date-label]');
+        this.error = form.querySelector('[data-date-error]');
+        this.days = this.dialog.querySelector('[data-calendar-days]');
+        this.caption = this.dialog.querySelector('[data-calendar-month]');
+        this.window = this.dialog.querySelector('[data-date-window]');
+        this.monthButtons = [...this.dialog.querySelectorAll('[data-month-offset]')];
+        const options = { signal };
+
+        // Use the bounded date input as a fallback on browsers without modal dialogs.
+        if (typeof this.dialog.showModal !== 'function') {
+          this.trigger.hidden = true;
+          this.input.hidden = false;
+          form.querySelector('#lumi-date-label').htmlFor = this.input.id;
+          this.input.addEventListener('change', () => this.validate(), options);
+        } else {
+          this.trigger.addEventListener('click', () => this.open(), options);
+          this.dialog.querySelector('[data-date-close]').addEventListener('click', () => this.close(), options);
+          this.dialog.addEventListener('close', () => this.focusControl(), options);
+          this.monthButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+              this.render(moveMonth(this.focused, Number(button.dataset.monthOffset)));
+              if (button.disabled) this.focusDay();
+            }, options);
+          });
+          this.days.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-day]');
+            if (!button || button.disabled) return;
+            const { first, last } = bookingWindow();
+            const date = utcDate(button.dataset.day);
+            if (date < first || date > last) {
+              this.render(date);
+              this.focusDay();
+              return;
+            }
+            this.input.value = button.dataset.day;
+            this.sync();
+            this.setError('');
+            this.close();
+          }, options);
+          this.days.addEventListener('keydown', (event) => this.onKey(event), options);
+        }
+        this.sync();
+      }
+
+      sync() {
+        const range = bookingWindow();
+        this.input.min = dateKey(range.first);
+        this.input.max = dateKey(range.last);
+        this.label.textContent = this.input.value ? shortDate.format(utcDate(this.input.value)) : 'Choose a date';
+        return range;
+      }
+
+      setError(message) {
+        this.error.textContent = message;
+        this.error.hidden = !message;
+        for (const control of [this.trigger, this.input]) {
+          if (message) control.setAttribute('aria-invalid', 'true');
+          else control.removeAttribute('aria-invalid');
+        }
+      }
+
+      validate() {
+        const { first, last } = this.sync();
+        const value = this.input.value;
+        const allowed = value && value >= dateKey(first) && value <= dateKey(last);
+        this.setError(allowed ? '' : value
+          ? 'Choose a date from today through ' + shortDate.format(last) + '.'
+          : 'Choose your preferred date.');
+        return Boolean(allowed);
+      }
+
+      open() {
+        const { first, last } = this.sync();
+        const current = this.input.value;
+        const initial = current && current >= dateKey(first) && current <= dateKey(last) ? utcDate(current) : first;
+        this.render(initial);
+        this.dialog.showModal();
+        this.focusDay();
+      }
+
+      close() {
+        if (this.dialog.open) this.dialog.close();
+      }
+
+      focusControl() {
+        const control = this.trigger.hidden ? this.input : this.trigger;
+        control.focus();
+      }
+
+      focusDay() {
+        this.days.querySelector('[tabindex="0"]')?.focus();
+      }
+
+      render(day) {
+        const { first, last } = this.sync();
+        this.focused = day < first ? first : day > last ? last : day;
+        const active = dateKey(this.focused);
+        const today = dateKey(first);
+        const month = monthStart(this.focused);
+        this.caption.textContent = monthCaption.format(month);
+        this.window.textContent = 'Choose from today through ' + shortDate.format(last) + '.';
+        this.monthButtons[0].disabled = month <= monthStart(first);
+        this.monthButtons[1].disabled = month >= monthStart(last);
+
+        const rows = Array.from({ length: 6 }, () => document.createElement('tr'));
+        for (let index = 0; index < 42; index += 1) {
+          const cell = rows[Math.floor(index / 7)].insertCell();
+          const date = addDays(month, index - month.getUTCDay());
+          if (date.getUTCMonth() !== month.getUTCMonth()) continue;
+
+          const key = dateKey(date);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'lumi-calendar-day';
+          button.dataset.day = key;
+          button.textContent = date.getUTCDate();
+          button.setAttribute('aria-label', fullDate.format(date));
+          button.disabled = date < first || date > last;
+          button.tabIndex = key === active ? 0 : -1;
+          if (key === today) button.setAttribute('aria-current', 'date');
+          cell.setAttribute('aria-selected', String(key === this.input.value));
+          cell.append(button);
+        }
+        this.days.replaceChildren(...rows);
+      }
+
+      onKey(event) {
+        const day = event.target.dataset.day;
+        if (!day) return;
+        const date = utcDate(day);
+        const offsets = {
+          ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7,
+          Home: -date.getUTCDay(), End: 6 - date.getUTCDay(),
+        };
+        let target;
+        if (event.key === 'PageUp' || event.key === 'PageDown') {
+          target = moveMonth(date, event.key === 'PageUp' ? -1 : 1);
+        } else if (Object.hasOwn(offsets, event.key)) {
+          target = addDays(date, offsets[event.key]);
+        } else {
+          return;
+        }
+        event.preventDefault();
+        this.render(target);
+        this.focusDay();
+      }
+    }
+
+    function nationalPhone(value) {
+      const digits = value.replace(/\D/g, '');
+      if (digits.length === 11 && digits.startsWith('1')) return digits.slice(1);
+      return value.trim().startsWith('+') || digits === '1' ? '' : digits;
+    }
+
+    function setNativeValue(input, value) {
+      const prototype = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(prototype, 'value').set.call(input, value);
+      input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    }
+
+    class LumiBookingProxy extends HTMLElement {
+      connectedCallback() {
+        this.form = this.querySelector('form');
+        if (!this.form) {
+          this.bindTimer = setTimeout(() => this.connectedCallback(), 0);
+          return;
+        }
+
+        this.steps = [...this.form.querySelectorAll('[data-step]')];
+        this.progress = [...this.form.querySelectorAll('.lumi-progress li')];
+        this.fields = [...this.form.querySelectorAll('[data-shopify-field]')];
+        this.groups = [...this.form.querySelectorAll('[data-shopify-group]')].map((fieldset) => ({
+          id: fieldset.dataset.shopifyGroup,
+          inputs: [...fieldset.querySelectorAll('input')],
+        }));
+        [this.location, this.treatments, this.enhancements] = this.groups.map(({ inputs }) => inputs);
+        this.date = this.form.querySelector('[data-shopify-date]');
+        this.selects = [...this.form.querySelectorAll('[data-shopify-select]')];
+        this.phone = this.form.querySelector('#lumi-phone');
+        this.clearLocation = this.form.querySelector('[data-clear-location]');
+        this.back = this.form.querySelector('[data-back]');
+        this.next = this.form.querySelector('[data-next]');
+        this.submitButton = this.form.querySelector('button[type="submit"]');
+        this.status = this.querySelector('[data-status]');
+        this.listeners = new AbortController();
+        const options = { signal: this.listeners.signal };
+        this.datePicker = new BookingCalendar(this.form, this.date, options.signal);
+
+        this.form.addEventListener('submit', (event) => this.submit(event), options);
+        this.next.addEventListener('click', () => this.advance(), options);
+        this.back.addEventListener('click', () => {
+          if (this.state === 'ready') this.showStep(this.step - 1, true);
+        }, options);
+        this.clearLocation.addEventListener('click', () => {
+          this.location.forEach((input) => { input.checked = false; });
+          this.updateLocationButton();
+          this.location[0].focus();
+        }, options);
+        this.form.addEventListener('change', () => this.updateLocationButton(), options);
+        this.phone.addEventListener('input', () => this.phone.setCustomValidity(''), options);
+        this.form.querySelectorAll('[data-edit-step]').forEach((button) => {
+          button.addEventListener('click', () => {
+            if (this.state === 'ready') this.showStep(Number(button.dataset.editStep), true);
+          }, options);
+        });
+
+        this.state = 'loading';
+        this.hydrating = false;
+        this.form.hidden = true;
+        this.setBusy(false);
+        this.show('Loading booking form…');
+        this.hidden = false;
+        document.documentElement.setAttribute(activeAttribute, '');
+        this.loadTimer = setTimeout(() => this.useOriginal(), 12000);
+        this.connectWidget();
+      }
+
+      connectWidget() {
+        const mount = document.querySelector(mountSelector);
+        const block = mount?.closest('.shopify-app-block');
+        const host = mount?.querySelector('shopify-forms-embed') || block?.querySelector('shopify-forms-embed');
+        if (!host?.shadowRoot) {
+          this.bindTimer = setTimeout(() => this.connectWidget(), 200);
+          return;
+        }
+
+        this.host = host;
+        this.root = host.shadowRoot;
+        this.widgetStyles = document.createElement('style');
+        // Keep the card out of the page layout and leave Shopify verification controls available.
+        this.widgetStyles.textContent = [
+          '[role="dialog"][data-sizing="form-wrapper"] {',
+          '  position: fixed !important;',
+          '  inset: 0 auto auto 0 !important;',
+          '  visibility: hidden !important;',
+          '  pointer-events: none !important;',
+          '}',
+          '[data-current-step="success"], [data-current-step="error"] { display: none !important; }',
+        ].join('\n');
+        this.root.append(this.widgetStyles);
+        host.setAttribute(boundAttribute, '');
+
+        this.observer = new MutationObserver(() => this.onWidgetChange());
+        this.observer.observe(this.root, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ['data-current-step', 'aria-invalid', 'aria-disabled', 'disabled'],
+        });
+        this.onWidgetChange();
+      }
+
+      readWidget() {
+        const form = this.root?.querySelector('[data-current-step="form"] form[data-testid="form"]');
+        if (!form) return null;
+
+        const fields = this.fields.map((field) => this.root.getElementById(field.dataset.shopifyField));
+        const inputsMatch = fields.every((input, index) => {
+          const field = this.fields[index];
+          if (input?.form !== form || (input.getAttribute('aria-required') === 'true' || input.required) !== field.required) return false;
+          if (field instanceof HTMLTextAreaElement) return input instanceof HTMLTextAreaElement;
+          return input instanceof HTMLInputElement &&
+            (input.type === field.type || (field.type === 'email' && input.type === 'text'));
+        });
+        if (!inputsMatch) return null;
+
+        const groups = this.groups.map(({ id, inputs }) => {
+          const fieldset = form.querySelector('fieldset[name="' + id + '"]');
+          const native = [...(fieldset?.querySelectorAll('input') || [])];
+          if (native.length !== inputs.length) return null;
+          if (inputs[0].type === 'radio') {
+            const role = fieldset.querySelector('[role="radiogroup"]');
+            if (!role || (role.getAttribute('aria-required') === 'true') !== inputs.some((input) => input.required)) return null;
+          } else if (fieldset.getAttribute('aria-describedby')?.endsWith('-required')) {
+            return null;
+          }
+          return inputs.map((input) =>
+            native.find((choice) => choice.type === input.type && choice.name === id && choice.value === input.value)
+          );
+        });
+        if (groups.some((group) => !group || group.some((input) => !input || input.disabled))) return null;
+
+        const dateGroup = form.querySelectorAll('[data-testid="date-birthday"]');
+        if (dateGroup.length !== 1) return null;
+        const date = dateParts.map((part) => dateGroup[0].querySelector('input[id$="-' + part + '"]'));
+        if (date.some((input) => !input || input.getAttribute('aria-required') !== 'true')) return null;
+
+        const menus = this.selects.map((select) => {
+          const id = select.dataset.shopifySelect;
+          return {
+            id,
+            toggle: form.querySelector('[role="combobox"][aria-labelledby~="' + id + '-selector-label"]'),
+            display: this.root.getElementById(id + '-selector-value'),
+          };
+        });
+        if (menus.some(({ toggle, display }) => toggle?.getAttribute('aria-required') !== 'true' || !display)) return null;
+
+        const country = form.querySelector('.phone-country-selector [role="combobox"]');
+        const submit = form.querySelector('button[data-testid="btn-form-submit"]');
+        const disclosure = form.nextElementSibling;
+        if (!submit || !country?.getAttribute('aria-label')?.includes('United States +1') ||
+          disclosure?.querySelector('input, textarea, select, button')) return null;
+
+        const known = new Set([...fields, ...groups.flat(), ...date, ...menus.map(({ toggle }) => toggle), country]);
+        const controls = form.querySelectorAll('input:not([type="hidden"]), textarea, select, [role="checkbox"], [role="radio"], [role="combobox"]');
+        if ([...controls].some((control) => !known.has(control))) return null;
+
+        return { form, fields, groups, date, menus, submit, disclosure };
+      }
+
+      async openMenu(menu) {
+        if (menu.toggle.getAttribute('aria-expanded') !== 'true') menu.toggle.click();
+        const state = this.state;
+        const deadline = Date.now() + 1800;
+        while (this.isConnected && this.state === state && Date.now() < deadline) {
+          const id = menu.toggle.getAttribute('aria-controls') || menu.id + '-selector-dropdown';
+          const list = this.root.getElementById(id);
+          const options = [...(list?.querySelectorAll('[role="option"]') || [])];
+          if (options.length) return options;
+          await waitForFrame();
+        }
+        return [];
+      }
+
+      async closeMenu(menu) {
+        if (menu.toggle.getAttribute('aria-expanded') !== 'true') return true;
+        menu.toggle.click();
+        const deadline = Date.now() + 1000;
+        while (this.isConnected && this.state === 'loading' && Date.now() < deadline) {
+          if (menu.toggle.getAttribute('aria-expanded') !== 'true') return true;
+          await waitForFrame();
+        }
+        return false;
+      }
+
+      async initialize(widget) {
+        // The collapsed HTML snapshot does not contain the configured time choices.
+        for (const [index, menu] of widget.menus.entries()) {
+          const options = await this.openMenu(menu);
+          if (!this.isConnected || this.state !== 'loading') return;
+          const labels = options.map((option) => clean(option.textContent));
+          if (!labels.length || labels.some((label) => !label) || new Set(labels).size !== labels.length) {
+            this.useOriginal();
+            return;
+          }
+          const select = this.selects[index];
+          select.replaceChildren(select.options[0], ...labels.map((label, optionIndex) => {
+            const entry = new Option(label, label);
+            entry.disabled = options[optionIndex].getAttribute('aria-disabled') === 'true';
+            return entry;
+          }));
+          const current = clean(menu.display.textContent);
+          select.value = labels.includes(current) ? current : '';
+          if (!(await this.closeMenu(menu))) {
+            if (this.isConnected && this.state === 'loading') this.useOriginal();
+            return;
+          }
+        }
+        if (!this.isConnected || this.state !== 'loading') return;
+
+        this.fields.forEach((field, index) => {
+          const value = widget.fields[index].value;
+          field.value = field === this.phone ? nationalPhone(value) : value;
+        });
+        this.groups.forEach((group, index) => {
+          group.inputs.forEach((input, choice) => { input.checked = widget.groups[index][choice].checked; });
+        });
+        const [month, day, year] = widget.date.map((input) => input.value.trim());
+        if (month && day && year) this.date.value = [year, month.padStart(2, '0'), day.padStart(2, '0')].join('-');
+        this.datePicker.sync();
+
+        const disclosure = this.form.querySelector('[data-disclosure]');
+        if (widget.disclosure?.textContent.trim()) {
+          disclosure.replaceChildren(...[...widget.disclosure.childNodes].map((node) => node.cloneNode(true)));
+          disclosure.hidden = false;
+        }
+
+        this.state = 'ready';
+        clearTimeout(this.loadTimer);
+        this.form.hidden = false;
+        this.updateLocationButton();
+        this.showStep(0);
+      }
+
+      onWidgetChange() {
+        const step = this.root.querySelector('[data-current-step]')?.dataset.currentStep;
+        if (step === 'success' && this.state !== 'success') {
+          this.state = 'success';
+          clearTimeout(this.loadTimer);
+          clearTimeout(this.submitTimer);
+          this.form.hidden = true;
+          this.show('Your request was received. Our team will be in touch to confirm your appointment.', 'success', true);
+          return;
+        }
+
+        if (this.state === 'sending' && this.clickedSubmit) {
+          if (step === 'error') {
+            this.state = 'error';
+            clearTimeout(this.submitTimer);
+            this.setBusy(false);
+            this.submitButton.disabled = true;
+            this.show('Shopify could not complete the request. Please refresh and try again.', 'error', true);
+            return;
+          }
+
+          const widget = this.readWidget();
+          if (!widget || !readyButton(widget.submit)) return;
+          const errors = [...widget.form.querySelectorAll('[role="alert"]')]
+            .map((alert) => clean(alert.textContent)).filter(Boolean);
+          const invalid = widget.form.querySelector('[aria-invalid="true"]');
+          if (errors.length || invalid) {
+            const field = this.fields[widget.fields.indexOf(invalid)] ||
+              (widget.date.includes(invalid) ? this.date : null);
+            this.allowRetry([...new Set(errors)].join(' ') || 'Please check your appointment details.', field);
+          }
+          return;
+        }
+
+        if (this.state !== 'loading' || this.hydrating) return;
+        const widget = this.readWidget();
+        if (!widget) return;
+        this.hydrating = true;
+        this.initialize(widget).catch(() => {
+          if (this.isConnected && this.state === 'loading') this.useOriginal();
+        });
+      }
+
+      updateLocationButton() {
+        this.clearLocation.hidden = !this.location.some((input) => input.checked);
+      }
+
+      showStep(index, focus = false) {
+        this.step = index;
+        this.steps.forEach((panel, panelIndex) => {
+          panel.hidden = index !== panelIndex;
+          this.progress[panelIndex].toggleAttribute('data-complete', panelIndex < index);
+          if (panelIndex === index) this.progress[panelIndex].setAttribute('aria-current', 'step');
+          else this.progress[panelIndex].removeAttribute('aria-current');
+        });
+        this.back.hidden = index === 0;
+        this.next.hidden = index === this.steps.length - 1;
+        this.submitButton.hidden = !this.next.hidden;
+        if (index === 1) {
+          const more = this.treatments.find((input) => input.checked)?.closest('details');
+          if (more) more.open = true;
+        }
+        if (this.next.hidden) this.renderReview();
+        this.show('');
+        if (focus) this.steps[index].querySelector('.lumi-step-title').focus();
+      }
+
+      validate(index) {
+        if (this.steps[index].contains(this.date) && !this.datePicker.validate()) {
+          if (this.step !== index) this.showStep(index);
+          this.datePicker.focusControl();
+          return false;
+        }
+        if (this.steps[index].contains(this.phone)) {
+          this.phone.setCustomValidity(
+            this.phone.value.trim() && nationalPhone(this.phone.value).length !== 10 ? 'Enter a 10-digit phone number.' : ''
+          );
+        }
+        const inputs = [...this.steps[index].querySelectorAll('input, select, textarea')];
+        const invalid = inputs.find((input) => input !== this.date && !input.validity.valid);
+        if (!invalid) return true;
+        if (this.step !== index) this.showStep(index);
+        invalid.reportValidity();
+        return false;
+      }
+
+      advance() {
+        if (this.state === 'ready' && this.step < this.steps.length - 1 && this.validate(this.step)) {
+          this.showStep(this.step + 1, true);
+        }
+      }
+
+      renderReview() {
+        const location = this.location.find((input) => input.checked)?.value.split(' — ').pop() || 'No studio preference';
+        const treatment = this.treatments.find((input) => input.checked)?.value || '';
+        const extras = this.enhancements.filter((input) => input.checked).map((input) => input.value);
+        const [hour, minute] = this.selects.map((select) => select.value);
+        const hourParts = hour.match(/^(\d{1,2})(?::\d{2})?\s*([ap]m)$/i);
+        const minuteParts = minute.match(/^:?(\d{1,2})(?:\s*min(?:ute)?s?)?$/i);
+        const time = hourParts && minuteParts
+          ? hourParts[1] + ':' + minuteParts[1].padStart(2, '0') + ' ' + hourParts[2].toUpperCase()
+          : [hour, minute].filter(Boolean).join(' · ');
+        const day = this.date.value ? shortDate.format(utcDate(this.date.value)) : '';
+        const [first, last, email, phone, notes] = this.fields.map((field) => field.value);
+        const summaries = {
+          visit: location + '\n' + [day, time].filter(Boolean).join(' · '),
+          treatment: [treatment, extras.join(', ')].filter(Boolean).join('\n'),
+          contact: [first + ' ' + last, email, '+1 ' + nationalPhone(phone)].join('\n'),
+          notes,
+        };
+        Object.entries(summaries).forEach(([name, value]) => {
+          this.form.querySelector('[data-summary="' + name + '"]').textContent = value;
+        });
+        this.form.querySelector('[data-notes-review]').hidden = !notes.trim();
+      }
+
+      syncGroup(inputs, wanted) {
+        if (inputs[0].type === 'checkbox') {
+          inputs.forEach((input, index) => {
+            if (input.checked !== wanted[index]) input.click();
+          });
+          return;
+        }
+        const choice = wanted.indexOf(true);
+        if (choice >= 0) {
+          if (!inputs[choice].checked) inputs[choice].click();
+          return;
+        }
+        const checked = inputs.find((input) => input.checked);
+        if (checked) {
+          checked.checked = false;
+          // Shopify registers a blur handler that reads the current checked state of the group.
+          checked.dispatchEvent(new FocusEvent('focusout', { bubbles: true, composed: true }));
+        }
+      }
+
+      async chooseTime(menu, value) {
+        if (clean(menu.display.textContent) === value) return true;
+        const options = await this.openMenu(menu);
+        const option = options.find((item) => clean(item.textContent) === value &&
+          item.getAttribute('aria-disabled') !== 'true');
+        if (!option) return false;
+        option.click();
+        await waitForFrame();
+        return true;
+      }
+
+      async submit(event) {
+        event.preventDefault();
+        if (this.state !== 'ready') return;
+        if (this.step !== this.steps.length - 1) {
+          this.advance();
+          return;
+        }
+        if ([0, 1, 2].some((index) => !this.validate(index))) return;
+
+        const widget = this.readWidget();
+        if (!widget) {
+          this.useOriginal();
+          return;
+        }
+
+        const values = this.fields.map((field) => field === this.phone ? nationalPhone(field.value) : field.value);
+        const groups = this.groups.map(({ inputs }) => inputs.map((input) => input.checked));
+        const [year, month, day] = this.date.value.split('-');
+        const date = [month, day, year];
+        const time = this.selects.map((select) => select.value);
+
+        this.state = 'sending';
+        this.clickedSubmit = false;
+        this.setBusy(true);
+        this.show('Sending your request…');
+
+        widget.fields.forEach((input, index) => {
+          const value = this.fields[index] === this.phone ? '+1 ' + values[index] : values[index];
+          setNativeValue(input, value);
+        });
+        widget.groups.forEach((inputs, index) => this.syncGroup(inputs, groups[index]));
+        // Shopify combines the segments after rendering. Write them together so
+        // a render with a partial date cannot overwrite the next segment.
+        widget.date.forEach((input, index) => setNativeValue(input, date[index]));
+        await waitForFrame();
+        if (!this.isConnected || this.state !== 'sending') return;
+        for (const [index, menu] of widget.menus.entries()) {
+          if (!(await this.chooseTime(menu, time[index]))) {
+            if (this.isConnected && this.state === 'sending') this.useOriginal();
+            return;
+          }
+        }
+        await waitForFrame();
+        if (!this.isConnected || this.state !== 'sending') return;
+
+        const current = this.readWidget();
+        if (!current || current.menus.some(({ display }, index) => clean(display.textContent) !== time[index])) {
+          this.useOriginal();
+          return;
+        }
+
+        const mismatch = current.fields.findIndex((input, index) =>
+          (this.fields[index] === this.phone ? nationalPhone(input.value) : input.value) !== values[index]
+        );
+        if (mismatch !== -1) {
+          this.allowRetry('Please check this field and try again.', this.fields[mismatch]);
+          return;
+        }
+        if (current.groups.some((inputs, index) => inputs.some((input, choice) => input.checked !== groups[index][choice]))) {
+          this.useOriginal();
+          return;
+        }
+        if (current.date.some((input, index) => Number(input.value) !== Number(date[index]))) {
+          this.allowRetry('Please check the preferred date and try again.', this.date);
+          return;
+        }
+        if (!readyButton(current.submit)) {
+          this.allowRetry('Shopify is still preparing the form. Please try again in a moment.');
+          return;
+        }
+        if (!this.datePicker.validate()) {
+          this.allowRetry('Please choose a date within the booking window.', this.date);
+          return;
+        }
+
+        this.clickedSubmit = true;
+        this.submitTimer = setTimeout(() => {
+          if (this.state === 'sending') this.show('Waiting for Shopify to confirm receipt…');
+        }, 30000);
+        current.submit.click();
+      }
+
+      show(message, kind = '', focus = false) {
+        this.status.textContent = message;
+        this.status.dataset.kind = kind;
+        this.status.hidden = !message;
+        if (focus) this.status.focus();
+      }
+
+      setBusy(busy) {
+        this.form.querySelectorAll('input, textarea, select, button').forEach((control) => { control.disabled = busy; });
+        this.form.setAttribute('aria-busy', String(busy));
+      }
+
+      allowRetry(message, field) {
+        this.state = 'ready';
+        this.clickedSubmit = false;
+        clearTimeout(this.submitTimer);
+        this.setBusy(false);
+        if (field) {
+          this.showStep(this.steps.findIndex((step) => step.contains(field)));
+          if (field === this.date) this.datePicker.focusControl();
+          else field.focus();
+        }
+        this.show(message, 'error', !field);
+      }
+
+      useOriginal() {
+        this.state = 'fallback';
+        this.stopWatching();
+        this.form.hidden = true;
+        this.show(document.querySelector(mountSelector)
+          ? 'Please continue with the Shopify booking form on this page.'
+          : 'The booking form could not load. Please refresh the page.', 'error');
+      }
+
+      stopWatching() {
+        clearTimeout(this.bindTimer);
+        clearTimeout(this.loadTimer);
+        clearTimeout(this.submitTimer);
+        this.listeners?.abort();
+        this.datePicker?.close();
+        this.observer?.disconnect();
+        this.widgetStyles?.remove();
+        this.host?.removeAttribute(boundAttribute);
+        document.documentElement.removeAttribute(activeAttribute);
+      }
+
+      disconnectedCallback() {
+        this.state = 'disconnected';
+        this.stopWatching();
+      }
+    }
+
+    customElements.define('lumi-booking-proxy', LumiBookingProxy);
+  })();
+</script>

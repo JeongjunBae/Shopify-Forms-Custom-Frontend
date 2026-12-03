@@ -1,0 +1,983 @@
+<!-- Shopify Forms reference snapshot. Shop sign-in and hCaptcha runtime markup omitted. -->
+<div
+  id="ASlNseE1tbFBjSkl3N__forms_inline_kDHNxF"
+  data-form-root="true"
+  data-forms-id="forms-root-1159249"
+  data-forms-text-color="#202020"
+  data-forms-button-background-color="#202020"
+  data-forms-button-label-color="#ffffff"
+  data-forms-links-color="#1878b9"
+  data-forms-errors-color="#e02229"
+  data-forms-text-alignment="center"
+  data-forms-alignment="center"
+  data-forms-padding-top="0"
+  data-forms-padding-right="0"
+  data-forms-padding-bottom="24"
+  data-forms-padding-left="0"
+  style="--inline-container-min-height: 125px"
+>
+  <shopify-forms-embed id="app-embed" style="display: block"
+    ><template shadowrootmode="open"
+      ><div
+        data-form-root="true"
+        id="app-embed"
+        class="undefined _appEmbedRoot_1d2l7_9 _appEmbed_3eyaa_1"
+        data-current-step="form"
+      >
+        <style>
+          :host {
+            --spacing-size: 25px;
+            --spacing-size-y: 35px;
+            --spacing-size-x: 30px;
+            --app-embed-padding-x: var(--spacing-size);
+            --app-embed-padding-y: var(--spacing-size);
+            --app-embed-width: auto;
+
+            --forms-base-font-size: 14px;
+            --forms-heading-font-size: 22px;
+
+            --forms-body-font: normal 400 14px "Arial", sans-serif;
+            --forms-heading-font: normal 700 22px "Arial", sans-serif;
+
+            --forms-accent-color: #1878b9;
+            --forms-accent-color-hovered-modifier: #1878b91a;
+
+            --forms-discount-code-color: #1878b9;
+            --forms-discount-code-background-color-hover: #ffffff;
+
+            --forms-overlay-background-color: #000000;
+            --forms-overlay-background-opacity: 0.6;
+
+            --heading-font-size: 22px;
+            --body-text-color: #202020;
+            --link-text-color: #1878b9;
+            --heading-text-color: #202020;
+            --form-error-color: #e02229;
+            --form-text-color: #202020;
+            --form-placeholder-color: #20202080;
+            --form-background-color: #ffffff;
+            --button-text-color: #ffffff;
+            --button-background-color: #202020;
+            --button-background-color-hovered-modifier: opacity(80%);
+
+            --button-close-background-color: #ffffff00;
+            --button-close-color: #000000;
+
+            --container-background-color: #ffffff00;
+            --forms-padding-top: 0px;
+            --forms-padding-right: 0px;
+            --forms-padding-bottom: 24px;
+            --forms-padding-left: 0px;
+            --container-text-alignment: center;
+            --disclaimer-padding: 0;
+
+            --form-field-border: 0 0 0 1px #20202033;
+            --form-field-border-focused: 0 0 0 2px #1878b9;
+            --button-border: 0px solid none;
+
+            --form-field-border-radius: 5px;
+            --button-border-radius: 5px;
+            --container-border-radius: 0px;
+
+            --form-field-padding: 15px;
+            --form-field-padding-top: calc(var(--form-field-padding) * 1.5);
+            --form-field-padding-bottom: calc(var(--form-field-padding) * 0.5);
+            --input-label-top: 1em;
+            --input-label-Y-transform: calc(var(--input-label-top) * -0.5);
+            --input-label-transform: translateY(var(--input-label-Y-transform));
+            --button-padding: 15px;
+
+            --container-shadow: none;
+            --container-max-w: 397px;
+            --inline-container-max-width: 450px;
+            --inline-form-alignment: center;
+          }
+
+          /* Decrease shadow size so it is not cut off when app embed has overflow set */
+          /* breakpoint sm used for height */
+          @media only screen and (max-height: 490px) {
+            :host {
+              --container-shadow: none;
+            }
+          }
+
+          /* breakpoint sm */
+          @media only screen and (max-width: 490px) {
+            :host {
+              --spacing-size: 16px;
+              --app-embed-padding-x: 0;
+              --app-embed-padding-y: var(--spacing-size);
+            }
+          }
+        </style>
+        <div role="status" aria-live="polite" aria-atomic="true"></div>
+        <div
+          data-testid="app-router"
+          class="_container_3eyaa_70 _fadeAnimation_3eyaa_87"
+        >
+          <div id="form-container-ref" data-sizing="form-wrapper">
+            <section class="_inline_29s4r_51">
+              <section
+                data-sizing="form-wrapper"
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-label="Authorized Dealer Application"
+                class="_formContainer_29s4r_30 _grid_29s4r_152 _noImage_29s4r_165"
+              >
+                <div class="_gridItem_29s4r_176 _imageLoading_29s4r_245"></div>
+                <div class="_gridItem_29s4r_176 _gridItemContent_29s4r_261">
+                  <section class="_formHeader_1196m_42">
+                    <h2 class="_textHeading_2aowh_35">
+                      Authorized Dealer Application
+                    </h2>
+                    <div class="_textBody_2aowh_10">
+                      <p>
+                        To verify dealer status, please provide at least one of
+                        the following with this application.
+                      </p>
+                    </div>
+                  </section>
+                  <form
+                    novalidate=""
+                    data-testid="form"
+                    class="_formFieldset_1196m_110"
+                  >
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="company_name"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-company_name"
+                        data-testid="field-company_name"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-company_name"
+                        for="company_name"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Legal Business Name</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#dba_if_applicable"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="false"
+                        aria-labelledby="label-custom#dba_if_applicable"
+                        data-testid="field-custom#dba_if_applicable"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#dba_if_applicable"
+                        for="custom#dba_if_applicable"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >DBA (If Applicable)</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#website_address"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#website_address"
+                        data-testid="field-custom#website_address"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#website_address"
+                        for="custom#website_address"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Website Address</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#year_business_established_1"
+                        inputmode="numeric"
+                        type="number"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#year_business_established_1"
+                        data-testid="field-custom#year_business_established_1"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#year_business_established_1"
+                        for="custom#year_business_established_1"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Year Business Established</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#business_phone"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#business_phone"
+                        data-testid="field-custom#business_phone"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#business_phone"
+                        for="custom#business_phone"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Business Phone</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#business_email"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#business_email"
+                        data-testid="field-custom#business_email"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#business_email"
+                        for="custom#business_email"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Business Email</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#street_address"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#street_address"
+                        data-testid="field-custom#street_address"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#street_address"
+                        for="custom#street_address"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Street Address</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#city"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#city"
+                        data-testid="field-custom#city"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#city"
+                        for="custom#city"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >City</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#state"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#state"
+                        data-testid="field-custom#state"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#state"
+                        for="custom#state"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >State</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#zip_code"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#zip_code"
+                        data-testid="field-custom#zip_code"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#zip_code"
+                        for="custom#zip_code"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Zip Code</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#federal_ein_tax_id"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="false"
+                        aria-labelledby="label-custom#federal_ein_tax_id"
+                        data-testid="field-custom#federal_ein_tax_id"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#federal_ein_tax_id"
+                        for="custom#federal_ein_tax_id"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Federal EIN / Tax ID</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#sales_tax_permit_number"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="false"
+                        aria-labelledby="label-custom#sales_tax_permit_number"
+                        data-testid="field-custom#sales_tax_permit_number"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#sales_tax_permit_number"
+                        for="custom#sales_tax_permit_number"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Sales Tax Permit Number</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#state_of_resale_certificate"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="false"
+                        aria-labelledby="label-custom#state_of_resale_certificate"
+                        data-testid="field-custom#state_of_resale_certificate"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#state_of_resale_certificate"
+                        for="custom#state_of_resale_certificate"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >State of Resale Certificate</label
+                      >
+                    </div>
+                    <fieldset
+                      name="custom#business_type_check_all_that_apply_1"
+                      aria-describedby="P0-13-required"
+                      class="_checkboxFieldSet_1hja3_3"
+                    >
+                      <legend
+                        class="_textBody_2aowh_10 _checkboxLegend_1hja3_20"
+                      >
+                        Business Type (Check All That Apply)
+                      </legend>
+                      <span id="P0-13-required" class="_visuallyHidden_qplg2_11"
+                        >Field is required</span
+                      >
+                      <div class="_horizontalLayout_1hja3_14">
+                        <label
+                          id="custom#business_type_check_all_that_apply_1-Online Retailer-label"
+                          for="custom#business_type_check_all_that_apply_1-Online Retailer"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Online Retailer"
+                              type="checkbox"
+                              value="Online Retailer"
+                              aria-label="Online Retailer"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Online Retailer</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Physical Retail Store-label"
+                          for="custom#business_type_check_all_that_apply_1-Physical Retail Store"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Physical Retail Store"
+                              type="checkbox"
+                              value="Physical Retail Store"
+                              aria-label="Physical Retail Store"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Physical Retail Store</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Furniture Store-label"
+                          for="custom#business_type_check_all_that_apply_1-Furniture Store"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Furniture Store"
+                              type="checkbox"
+                              value="Furniture Store"
+                              aria-label="Furniture Store"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Furniture Store</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Appliance Store-label"
+                          for="custom#business_type_check_all_that_apply_1-Appliance Store"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Appliance Store"
+                              type="checkbox"
+                              value="Appliance Store"
+                              aria-label="Appliance Store"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Appliance Store</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Wellness / Medical Store-label"
+                          for="custom#business_type_check_all_that_apply_1-Wellness / Medical Store"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Wellness / Medical Store"
+                              type="checkbox"
+                              value="Wellness / Medical Store"
+                              aria-label="Wellness / Medical Store"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Wellness / Medical Store</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Electronics Retailer-label"
+                          for="custom#business_type_check_all_that_apply_1-Electronics Retailer"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Electronics Retailer"
+                              type="checkbox"
+                              value="Electronics Retailer"
+                              aria-label="Electronics Retailer"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Electronics Retailer</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Big Box Retailer-label"
+                          for="custom#business_type_check_all_that_apply_1-Big Box Retailer"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Big Box Retailer"
+                              type="checkbox"
+                              value="Big Box Retailer"
+                              aria-label="Big Box Retailer"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Big Box Retailer</span
+                          ></label
+                        ><label
+                          id="custom#business_type_check_all_that_apply_1-Other-label"
+                          for="custom#business_type_check_all_that_apply_1-Other"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#business_type_check_all_that_apply_1-Other"
+                              type="checkbox"
+                              value="Other"
+                              aria-label="Other"
+                              aria-describedby="P0-13-required"
+                              name="custom#business_type_check_all_that_apply_1"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10">Other</span></label
+                        >
+                      </div>
+                    </fieldset>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#other_business_type_details"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="false"
+                        aria-labelledby="label-custom#other_business_type_details"
+                        data-testid="field-custom#other_business_type_details"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#other_business_type_details"
+                        for="custom#other_business_type_details"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Other Business Type Details</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="first_name"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-first_name"
+                        data-testid="field-first_name"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-first_name"
+                        for="first_name"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Contact Name</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#titleposition"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#titleposition"
+                        data-testid="field-custom#titleposition"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#titleposition"
+                        for="custom#titleposition"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Title/Position</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="email"
+                        inputmode="email"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-email"
+                        data-testid="field-email"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-email"
+                        for="email"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Email</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#direct_phone"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#direct_phone"
+                        data-testid="field-custom#direct_phone"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#direct_phone"
+                        for="custom#direct_phone"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Direct Phone</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#accounting_contact_name"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#accounting_contact_name"
+                        data-testid="field-custom#accounting_contact_name"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#accounting_contact_name"
+                        for="custom#accounting_contact_name"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Accounting Contact Name</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#accounting_contact_title_position"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#accounting_contact_title_position"
+                        data-testid="field-custom#accounting_contact_title_position"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#accounting_contact_title_position"
+                        for="custom#accounting_contact_title_position"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Accounting Contact Title / Position</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#accounting_contact_email"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#accounting_contact_email"
+                        data-testid="field-custom#accounting_contact_email"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#accounting_contact_email"
+                        for="custom#accounting_contact_email"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Accounting Contact Email</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#accounting_contact_direct_phone"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#accounting_contact_direct_phone"
+                        data-testid="field-custom#accounting_contact_direct_phone"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#accounting_contact_direct_phone"
+                        for="custom#accounting_contact_direct_phone"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Accounting Contact Direct Phone</label
+                      >
+                    </div>
+                    <fieldset
+                      name="custom#dealer_verification"
+                      aria-describedby="P0-23-required"
+                      class="_checkboxFieldSet_1hja3_3"
+                    >
+                      <legend
+                        class="_textBody_2aowh_10 _checkboxLegend_1hja3_20"
+                      >
+                        Dealer Verification
+                      </legend>
+                      <span id="P0-23-required" class="_visuallyHidden_qplg2_11"
+                        >Field is required</span
+                      >
+                      <div class="_horizontalLayout_1hja3_14">
+                        <label
+                          id="custom#dealer_verification-Business Website-label"
+                          for="custom#dealer_verification-Business Website"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#dealer_verification-Business Website"
+                              type="checkbox"
+                              value="Business Website"
+                              aria-label="Business Website"
+                              aria-describedby="P0-23-required"
+                              name="custom#dealer_verification"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Business Website</span
+                          ></label
+                        ><label
+                          id="custom#dealer_verification-Photo of Store Front-label"
+                          for="custom#dealer_verification-Photo of Store Front"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#dealer_verification-Photo of Store Front"
+                              type="checkbox"
+                              value="Photo of Store Front"
+                              aria-label="Photo of Store Front"
+                              aria-describedby="P0-23-required"
+                              name="custom#dealer_verification"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Photo of Store Front</span
+                          ></label
+                        ><label
+                          id="custom#dealer_verification-Business License-label"
+                          for="custom#dealer_verification-Business License"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#dealer_verification-Business License"
+                              type="checkbox"
+                              value="Business License"
+                              aria-label="Business License"
+                              aria-describedby="P0-23-required"
+                              name="custom#dealer_verification"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Business License</span
+                          ></label
+                        ><label
+                          id="custom#dealer_verification-Public Business Listing-label"
+                          for="custom#dealer_verification-Public Business Listing"
+                          class="_checkboxField_1hja3_3"
+                          ><div class="_checkboxWrapper_1hja3_33">
+                            <input
+                              id="custom#dealer_verification-Public Business Listing"
+                              type="checkbox"
+                              value="Public Business Listing"
+                              aria-label="Public Business Listing"
+                              aria-describedby="P0-23-required"
+                              name="custom#dealer_verification"
+                              class="_checkboxInput_1hja3_38"
+                            />
+                          </div>
+                          <span class="_textBody_2aowh_10"
+                            >Public Business Listing</span
+                          ></label
+                        >
+                      </div>
+                    </fieldset>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#agreement_name"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#agreement_name"
+                        data-testid="field-custom#agreement_name"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#agreement_name"
+                        for="custom#agreement_name"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Name</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#agreement_title"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#agreement_title"
+                        data-testid="field-custom#agreement_title"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#agreement_title"
+                        for="custom#agreement_title"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Title</label
+                      >
+                    </div>
+                    <div class="_formFieldContainer_1mxsl_5">
+                      <input
+                        id="custom#signature"
+                        inputmode="text"
+                        type="text"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        aria-required="true"
+                        aria-labelledby="label-custom#signature"
+                        data-testid="field-custom#signature"
+                        placeholder=""
+                        class="_formInputField_1quli_7"
+                      /><label
+                        id="label-custom#signature"
+                        for="custom#signature"
+                        class="_formInputFieldLabel_1mxsl_38"
+                        style="top: 16px"
+                        >Signature</label
+                      >
+                    </div>
+                    <div
+                      data-testid="date-birthday"
+                      role="group"
+                      aria-labelledby="P0-27-label"
+                    >
+                      <div id="P0-27-label" class="_birthdayText_rzr7e_15">
+                        Date
+                      </div>
+                      <div class="_dateFieldContainer_rzr7e_5">
+                        <div class="_formFieldContainer_1mxsl_5">
+                          <input
+                            id="P0-27-month"
+                            type="text"
+                            pattern="[0-9]"
+                            autocomplete="off"
+                            aria-invalid="false"
+                            aria-required="true"
+                            aria-labelledby="label-P0-27-month"
+                            class="_formInputField_1quli_7"
+                          /><label
+                            id="label-P0-27-month"
+                            for="P0-27-month"
+                            class="_formInputFieldLabel_1mxsl_38"
+                            style="top: 16px"
+                            >MM</label
+                          >
+                        </div>
+                        <div class="_formFieldContainer_1mxsl_5">
+                          <input
+                            id="P0-27-day"
+                            type="text"
+                            pattern="[0-9]"
+                            autocomplete="off"
+                            aria-invalid="false"
+                            aria-required="true"
+                            aria-labelledby="label-P0-27-day"
+                            class="_formInputField_1quli_7"
+                          /><label
+                            id="label-P0-27-day"
+                            for="P0-27-day"
+                            class="_formInputFieldLabel_1mxsl_38"
+                            style="top: 16px"
+                            >DD</label
+                          >
+                        </div>
+                        <div class="_formFieldContainer_1mxsl_5">
+                          <input
+                            id="P0-27-year"
+                            type="text"
+                            pattern="[0-9]"
+                            autocomplete="off"
+                            aria-invalid="false"
+                            aria-required="true"
+                            aria-labelledby="label-P0-27-year"
+                            class="_formInputField_1quli_7"
+                          /><label
+                            id="label-P0-27-year"
+                            for="P0-27-year"
+                            class="_formInputFieldLabel_1mxsl_38"
+                            style="top: 16px"
+                            >YYYY</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      aria-disabled="false"
+                      type="submit"
+                      data-testid="btn-form-submit"
+                      class="_formSubmitButton_1196m_124"
+                    >
+                      Submit
+                    </button>
+                  </form>
+                  <div class="_formDisclaimer_1196m_56">
+                    <p>View our privacy policy and terms of service.</p>
+                    <p>
+                      By signing below, the applicant certifies that all
+                      information provided is accurate and authorizes OTA World
+                      LLC to verify the information for the purpose of
+                      establishing a wholesale dealer account.
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div></div></template
+  ></shopify-forms-embed>
+</div>

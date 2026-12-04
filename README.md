@@ -2,6 +2,8 @@
 
 These examples use custom HTML, CSS, and JavaScript for the storefront. Each proxy copies the visitor’s answers into the active Shopify Forms widget and submits through that widget. After Shopify confirms receipt, the proxy shows its confirmation. The submission appears in Shopify Forms in the store’s admin.
 
+For the design rationale and a step-by-step walkthrough, read [How I Built a Custom Frontend for Shopify Forms](https://medium.com/@bjjun970/how-i-built-a-custom-frontend-for-shopify-forms-0559b2473835) on Medium.
+
 ## How it works
 
 ![The custom form sends the visitor’s answers to the matching Shopify Forms fields when they click Submit.](https://cdn.shopify.com/s/files/1/0566/7572/9602/files/field-transfer-slideshow.gif)
